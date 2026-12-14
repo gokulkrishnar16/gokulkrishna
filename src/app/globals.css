@@ -58,3 +58,17 @@ body {
     scroll-behavior: auto;
   }
 }
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in 0.55in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    color-scheme: light !important;
+  }
+}

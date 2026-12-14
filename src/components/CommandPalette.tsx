@@ -44,7 +44,8 @@ export function CommandPalette({
       { id: "nav-skills", group: "Navigate", label: "Security Stack & OS Matrix", hint: "#skills", kind: "section", target: "#skills" },
       { id: "nav-exp", group: "Navigate", label: "Experience & Education", hint: "#experience", kind: "section", target: "#experience" },
       { id: "nav-contact", group: "Navigate", label: "Contact Channels", hint: "#contact", kind: "section", target: "#contact" },
-      { id: "nav-resume", group: "Navigate", label: "Printable Resume / PDF View", hint: "/resume", kind: "route", target: "/resume" },
+      { id: "nav-resume", group: "Navigate", label: "ATS Resume & Printable View", hint: "/resume", kind: "route", target: "/resume" },
+      { id: "dl-resume", group: "Quick Action", label: "Download ATS Resume (PDF)", hint: "PDF", kind: "external", target: "/Gokul_Krishna_R_Resume.pdf" },
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
         group: "Inspect Project",

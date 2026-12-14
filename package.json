@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "resume:pdf": "node scripts/generate-ats-resume.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
+    "pdfkit": "^0.21.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }
