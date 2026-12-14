@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Code2, Cpu, Monitor, Shield } from "lucide-react";
 import { SKILLS, SkillItem } from "@/data/portfolio";
 
@@ -67,11 +68,14 @@ export function SkillsSection() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4" style={{ perspective: 950 }}>
           {visibleSkills.map((skill) => (
-            <div
+            <motion.div
               key={skill.name}
-              className="group rounded-xl border border-slate-800/90 bg-[#0F141C]/90 p-4 transition hover:border-slate-600"
+              whileHover={{ y: -4, rotateX: 4, rotateY: -4, scale: 1.015 }}
+              transition={{ type: "spring", stiffness: 280, damping: 20 }}
+              style={{ transformStyle: "preserve-3d" }}
+              className="group rounded-xl border border-slate-800/90 bg-[#0F141C]/90 p-4 shadow-lg transition-colors hover:border-slate-600"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
@@ -92,7 +96,7 @@ export function SkillsSection() {
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
                 {skill.detail}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

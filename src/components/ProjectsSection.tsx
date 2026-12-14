@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, Eye, ShieldAlert, Terminal } from "lucide-react";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
 
 interface ProjectsSectionProps {
@@ -18,6 +19,12 @@ const BADGE_MAP: Record<ProjectItem["accent"], string> = {
   emerald: "border-[#00FF9D]/30 bg-[#00FF9D]/10 text-[#00FF9D]",
   cyan: "border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[#38BDF8]",
   purple: "border-purple-400/30 bg-purple-500/10 text-purple-300",
+};
+
+const GLOW_MAP: Record<ProjectItem["accent"], string> = {
+  emerald: "rgba(0, 255, 157, 0.14)",
+  cyan: "rgba(56, 189, 248, 0.15)",
+  purple: "rgba(168, 85, 247, 0.15)",
 };
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
@@ -41,16 +48,23 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-3" style={{ perspective: 1200 }}>
           {flagship.map((project, index) => (
-            <motion.article
+            <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20, rotateX: 8 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.35, delay: index * 0.06 }}
-              className={`group flex flex-col justify-between rounded-2xl border bg-[#0F141C]/90 p-6 transition ${ACCENT_MAP[project.accent]}`}
+              transition={{ duration: 0.4, delay: index * 0.07 }}
             >
+              <Tilt3DCard
+                maxTilt={6}
+                glowColor={GLOW_MAP[project.accent]}
+                className="rounded-2xl"
+              >
+                <article
+                  className={`group flex h-full flex-col justify-between rounded-2xl border bg-[#0F141C]/90 p-6 transition ${ACCENT_MAP[project.accent]}`}
+                >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs text-slate-500">
@@ -126,7 +140,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </a>
                 ))}
               </div>
-            </motion.article>
+                </article>
+              </Tilt3DCard>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -146,12 +162,19 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {labs.map((lab) => (
-            <article
+        <div className="grid gap-5 md:grid-cols-3" style={{ perspective: 1200 }}>
+          {labs.map((lab, index) => (
+            <motion.div
               key={lab.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0D1219]/90 p-5 transition hover:border-slate-600"
+              initial={{ opacity: 0, y: 18, rotateX: 6 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.35, delay: index * 0.06 }}
             >
+              <Tilt3DCard maxTilt={5} glowColor={GLOW_MAP[lab.accent]} className="rounded-2xl">
+                <article
+                  className="flex h-full flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0D1219]/90 p-5 transition hover:border-slate-600"
+                >
               <div>
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
@@ -198,7 +221,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   </a>
                 )}
               </div>
-            </article>
+                </article>
+              </Tilt3DCard>
+            </motion.div>
           ))}
         </div>
       </section>

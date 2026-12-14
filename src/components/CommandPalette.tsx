@@ -54,7 +54,7 @@ export function CommandPalette({
       { id: "ext-passforge", group: "Live Demos", label: "Launch PassForge Web App", hint: "GitHub Pages", kind: "external", target: "https://gokulkrishnar16.github.io/PassForge/" },
       { id: "ext-exposure", group: "Live Demos", label: "Launch Exposure Log Forensics", hint: "GitHub Pages", kind: "external", target: "https://gokulkrishnar16.github.io/exposure-log/" },
       { id: "ext-hash-rel", group: "Downloads", label: "Linux Hash Finder Releases", hint: "GitHub Releases", kind: "external", target: "https://github.com/gokulkrishnar16/linux-hash-finder/releases" },
-      { id: "ext-github", group: "Profiles", label: "Open GitHub Profile", hint: "@gokulkrishnar16", kind: "external", target: PROFILE.github },
+      { id: "ext-github", group: "Profiles", label: "Open GitHub Profile", hint: "GitHub", kind: "external", target: PROFILE.github },
       { id: "ext-linkedin", group: "Profiles", label: "Open LinkedIn Profile", hint: "LinkedIn", kind: "external", target: PROFILE.linkedin },
       { id: "ext-linktree", group: "Profiles", label: "Open Linktree", hint: "linktr.ee", kind: "external", target: PROFILE.linktree },
       { id: "act-email", group: "Quick Action", label: "Copy Email Address", hint: PROFILE.email, kind: "copy" },

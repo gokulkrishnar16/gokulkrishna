@@ -105,7 +105,7 @@ export function ContactFooter() {
             &quot;{PROFILE.quote.text}&quot; - {PROFILE.quote.author}
           </p>
           <div className="flex items-center gap-4">
-            <span>{PROFILE.name} {"//"} {PROFILE.handle}</span>
+            <span>{PROFILE.name}</span>
             <a
               href="#"
               aria-label="Scroll back to top"

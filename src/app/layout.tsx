@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: `${PROFILE.name} | ${PROFILE.role}`,
   description:
-    "Portfolio of Gokul Krishna R (gokulkrishnar16): Entry-level SOC Analyst and security tool builder specializing in defensive security, Linux file integrity, and client-side forensics utilities.",
+    "Portfolio of Gokul Krishna R: Entry-level SOC Analyst and security tool builder specializing in defensive security, Linux file integrity, and client-side forensics utilities.",
   keywords: [
     "Gokul Krishna R",
     "gokulkrishnar16",

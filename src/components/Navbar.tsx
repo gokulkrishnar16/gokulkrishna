@@ -28,8 +28,8 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#00FF9D]/30 bg-[#00FF9D]/10 text-[#00FF9D] transition group-hover:border-[#00FF9D]/60 group-hover:shadow-[0_0_18px_rgba(0,255,157,0.22)]">
             <ShieldCheck className="h-4 w-4" />
           </span>
-          <span className="font-mono text-xs sm:text-sm">
-            gokul<span className="text-[#00FF9D]">@sec</span>
+          <span className="font-display text-sm font-semibold tracking-tight sm:text-base">
+            Gokul Krishna R
           </span>
         </a>
 
