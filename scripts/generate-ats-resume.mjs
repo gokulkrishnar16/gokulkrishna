@@ -91,7 +91,7 @@ addInlineLinks(
   [
     { label: "Aluva, Kochi, Kerala, India" },
     { label: "gokulkrishnar20011@outlook.com", href: "mailto:gokulkrishnar20011@outlook.com" },
-    { label: "Portfolio", href: "https://gokulkrishna-gkr3.vercel.app" },
+    { label: "Portfolio", href: "https://gokulkrishnar.vercel.app" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/gokul-krishna-r-06a45136a/" },
     { label: "GitHub", href: "https://github.com/gokulkrishnar16" },
     { label: "Linktree", href: "https://linktr.ee/gokulkrishnar" },
