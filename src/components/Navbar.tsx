@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Command, Menu, ShieldCheck, X } from "lucide-react";
 
 interface NavbarProps {
@@ -9,7 +10,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: "Projects", href: "#projects" },
-  { label: "Labs", href: "#labs" },
+  { label: "Workbench", href: "#workbench" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
@@ -33,7 +34,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-5 md:flex" aria-label="Primary navigation">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
@@ -43,6 +44,12 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               {item.label}
             </a>
           ))}
+          <Link
+            href="/resume"
+            className="font-mono text-xs uppercase tracking-wider text-[#38BDF8] transition hover:text-white"
+          >
+            Resume
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -96,6 +103,13 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 {item.label}
               </a>
             ))}
+            <Link
+              href="/resume"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider text-[#38BDF8] transition hover:bg-slate-800/60 hover:text-white"
+            >
+              Resume
+            </Link>
           </div>
         </nav>
       )}

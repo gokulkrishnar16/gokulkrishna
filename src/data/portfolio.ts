@@ -4,6 +4,19 @@ export interface ProjectLink {
   variant?: "primary" | "secondary";
 }
 
+export interface ProjectScreenshot {
+  label: string;
+  src: string;
+}
+
+export interface ProjectCodeDiff {
+  beforeLabel: string;
+  afterLabel: string;
+  beforeCode: string;
+  afterCode: string;
+  fixes: string[];
+}
+
 export interface ProjectItem {
   id: string;
   caseNumber: string;
@@ -18,6 +31,8 @@ export interface ProjectItem {
   securityNotes: string[];
   metrics: { label: string; value: string }[];
   links: ProjectLink[];
+  screenshots?: ProjectScreenshot[];
+  codeDiff?: ProjectCodeDiff;
 }
 
 export interface SkillItem {
@@ -67,25 +82,43 @@ export const PROJECTS: ProjectItem[] = [
     title: "Linux Hash Finder",
     subtitle: "Cross-Platform File Integrity & Hash Analysis Suite",
     tier: "flagship",
-    status: "v1.x RELEASE",
+    status: "v1.2.0 RELEASE",
     accent: "emerald",
     summary:
       "Desktop security and forensics suite built with Python and PySide6 for Linux, Windows, and WSL2. Designed for 100% offline checksum verification, directory hash hunting, duplicate detection, and hash identification.",
     tags: ["Python 3.10+", "PySide6", "Desktop GUI", "MIT License", "Offline-First"],
     highlights: [
-      "Supports 12 cryptographic and checksum algorithms: MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-512, BLAKE2b, BLAKE2s, CRC32, and NTLM.",
+      "Supports 12 algorithms (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-512, BLAKE2b, BLAKE2s, CRC32, NTLM) plus HMAC-* verification.",
       "Bundles 4 core tools: File/text checksum verifier, target-hash directory search, 3-stage duplicate finder, and unknown hash identifier with wordlist lookup.",
-      "Engineered with zero telemetry, constant-time digest verification (hmac.compare_digest), safe OS Trash cleanup, and symlink-cycle protection.",
+      "Ships standalone v1.2.0 executables for Windows & Linux with SHA256SUMS.txt, SLSA build provenance, and 8 UI languages including RTL Arabic.",
     ],
     securityNotes: [
       "Constant-time comparison via hmac.compare_digest prevents timing side-channel discrepancies during verification.",
-      "Symlink-cycle guard protects recursive directory walks from infinite traversal loops.",
-      "Runs completely air-gapped with zero outbound network requests or telemetry.",
+      "CSV exports neutralize spreadsheet formula-injection prefixes (=, +, -, @) and directory scans guard against symlink cycles.",
+      "Duplicate cleanup moves files safely to the OS Trash / Recycle Bin without dereferencing symlinks.",
     ],
     metrics: [
-      { label: "Algorithms", value: "12" },
+      { label: "Release", value: "v1.2.0" },
       { label: "Core Modules", value: "4" },
-      { label: "Telemetry", value: "0%" },
+      { label: "Languages", value: "8 UI" },
+    ],
+    screenshots: [
+      {
+        label: "Hash Calculator",
+        src: "https://raw.githubusercontent.com/gokulkrishnar16/linux-hash-finder/main/docs/screenshots/calculator.png",
+      },
+      {
+        label: "Find by Hash",
+        src: "https://raw.githubusercontent.com/gokulkrishnar16/linux-hash-finder/main/docs/screenshots/search.png",
+      },
+      {
+        label: "Duplicate Finder",
+        src: "https://raw.githubusercontent.com/gokulkrishnar16/linux-hash-finder/main/docs/screenshots/duplicates.png",
+      },
+      {
+        label: "Hash Identifier",
+        src: "https://raw.githubusercontent.com/gokulkrishnar16/linux-hash-finder/main/docs/screenshots/identifier.png",
+      },
     ],
     links: [
       {
@@ -234,6 +267,47 @@ export const PROJECTS: ProjectItem[] = [
         variant: "secondary",
       },
     ],
+    codeDiff: {
+      beforeLabel: "vulnerable_code.py",
+      afterLabel: "secure_code.py",
+      beforeCode: `import sqlite3
+
+SECRET_KEY = "codealpha_internship_super_secret_key"
+
+def fetch_user_profile(username, user_id):
+    try:
+        conn = sqlite3.connect('app_database.db')
+        cursor = conn.cursor()
+        query = f"SELECT * FROM users WHERE id = {user_id} AND name = '{username}'"
+        cursor.execute(query)
+        return cursor.fetchall()
+    except Exception as error:
+        return f"Database failed with error: {str(error)}"`,
+      afterCode: `import os, sqlite3, logging
+
+SECRET_KEY = os.environ.get("APP_SECRET_KEY")
+logger = logging.getLogger(__name__)
+
+def fetch_user_profile_secure(username, user_id):
+    try:
+        safe_id = int(user_id)
+    except (ValueError, TypeError):
+        return "Invalid input format provided.", 400
+    try:
+        conn = sqlite3.connect('app_database.db')
+        cursor = conn.cursor()
+        query = "SELECT * FROM users WHERE id = ? AND name = ?"
+        cursor.execute(query, (safe_id, username))
+        return cursor.fetchall()
+    except sqlite3.Error as database_error:
+        logger.error(f"Database error details: {database_error}")
+        return "A database error occurred. Please try again later.", 500`,
+      fixes: [
+        "Moved hardcoded SECRET_KEY into os.environ.get(\"APP_SECRET_KEY\").",
+        "Added strict integer validation and parameterized SQLite placeholders (?).",
+        "Replaced raw stack/DB exception text with internal logging and generic HTTP 500 response.",
+      ],
+    },
   },
   {
     id: "phishing-awareness-training",

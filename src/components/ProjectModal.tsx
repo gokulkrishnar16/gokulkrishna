@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import { ArrowUpRight, CheckCircle2, Lock, Shield, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, CheckCircle2, Code2, ImageIcon, Lock, Shield, X } from "lucide-react";
 import { ProjectItem } from "@/data/portfolio";
 
 interface ProjectModalProps {
@@ -10,6 +10,9 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [activeShotIndex, setActiveShotIndex] = useState(0);
+  const [diffView, setDiffView] = useState<"split" | "after" | "before">("split");
+
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
@@ -21,6 +24,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   if (!project) return null;
 
+  const screenshots = project.screenshots ?? [];
+  const activeShot = screenshots[activeShotIndex] ?? screenshots[0];
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
@@ -30,7 +36,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       onClick={onClose}
     >
       <div
-        className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0F141C] p-6 shadow-2xl sm:p-8"
+        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0F141C] p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -76,6 +82,98 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           ))}
         </div>
+
+        {screenshots.length > 0 && activeShot && (
+          <div className="mt-6 rounded-xl border border-slate-800 bg-[#090C12] p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#00FF9D]">
+                <ImageIcon className="h-3.5 w-3.5" />
+                Application Screenshots
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
+                {screenshots.map((shot, idx) => (
+                  <button
+                    key={shot.label}
+                    type="button"
+                    onClick={() => setActiveShotIndex(idx)}
+                    className={`rounded-md border px-2.5 py-1 font-mono text-[11px] transition ${
+                      activeShotIndex === idx
+                        ? "border-[#00FF9D]/60 bg-[#00FF9D]/10 text-[#00FF9D]"
+                        : "border-slate-800 bg-slate-900 text-slate-400 hover:text-white"
+                    }`}
+                  >
+                    {shot.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-lg border border-slate-800 bg-black/50">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={activeShot.src}
+                alt={`${project.title} - ${activeShot.label}`}
+                className="max-h-72 w-full object-contain"
+              />
+            </div>
+          </div>
+        )}
+
+        {project.codeDiff && (
+          <div className="mt-6 rounded-xl border border-slate-800 bg-[#090C12] p-4">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#38BDF8]">
+                <Code2 className="h-3.5 w-3.5" />
+                SAST Remediation Diff ({project.codeDiff.beforeLabel} to {project.codeDiff.afterLabel})
+              </h4>
+              <div className="flex gap-1.5">
+                {(["split", "before", "after"] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setDiffView(mode)}
+                    className={`rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase transition ${
+                      diffView === mode
+                        ? "border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#38BDF8]"
+                        : "border-slate-800 bg-slate-900 text-slate-400 hover:text-white"
+                    }`}
+                  >
+                    {mode}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={`grid gap-3 ${diffView === "split" ? "md:grid-cols-2" : "grid-cols-1"}`}>
+              {(diffView === "split" || diffView === "before") && (
+                <div className="overflow-hidden rounded-lg border border-rose-500/30 bg-[#06080D]">
+                  <div className="border-b border-rose-500/20 bg-rose-500/10 px-3 py-1.5 font-mono text-[11px] text-rose-300">
+                    Vulnerable: {project.codeDiff.beforeLabel}
+                  </div>
+                  <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-relaxed text-slate-300">
+                    {project.codeDiff.beforeCode}
+                  </pre>
+                </div>
+              )}
+
+              {(diffView === "split" || diffView === "after") && (
+                <div className="overflow-hidden rounded-lg border border-[#00FF9D]/30 bg-[#06080D]">
+                  <div className="border-b border-[#00FF9D]/20 bg-[#00FF9D]/10 px-3 py-1.5 font-mono text-[11px] text-[#00FF9D]">
+                    Hardened: {project.codeDiff.afterLabel}
+                  </div>
+                  <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-relaxed text-slate-200">
+                    {project.codeDiff.afterCode}
+                  </pre>
+                </div>
+              )}
+            </div>
+
+            <ul className="mt-3 space-y-1 text-xs text-slate-400">
+              {project.codeDiff.fixes.map((fix) => (
+                <li key={fix}>- {fix}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="mt-6">
           <h4 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-slate-400">

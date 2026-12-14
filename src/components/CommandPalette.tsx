@@ -24,7 +24,7 @@ interface CommandItem {
   group: string;
   label: string;
   hint: string;
-  kind: "section" | "external" | "project" | "copy";
+  kind: "section" | "external" | "project" | "copy" | "route";
   target?: string;
 }
 
@@ -40,9 +40,11 @@ export function CommandPalette({
     () => [
       { id: "nav-projects", group: "Navigate", label: "Flagship Security Tools", hint: "#projects", kind: "section", target: "#projects" },
       { id: "nav-labs", group: "Navigate", label: "SOC Labs & Internship Case Files", hint: "#labs", kind: "section", target: "#labs" },
+      { id: "nav-workbench", group: "Navigate", label: "Interactive Security Workbench", hint: "#workbench", kind: "section", target: "#workbench" },
       { id: "nav-skills", group: "Navigate", label: "Security Stack & OS Matrix", hint: "#skills", kind: "section", target: "#skills" },
       { id: "nav-exp", group: "Navigate", label: "Experience & Education", hint: "#experience", kind: "section", target: "#experience" },
       { id: "nav-contact", group: "Navigate", label: "Contact Channels", hint: "#contact", kind: "section", target: "#contact" },
+      { id: "nav-resume", group: "Navigate", label: "Printable Resume / PDF View", hint: "/resume", kind: "route", target: "/resume" },
       ...PROJECTS.map((project) => ({
         id: `proj-${project.id}`,
         group: "Inspect Project",
@@ -96,6 +98,11 @@ export function CommandPalette({
     if (item.kind === "project" && item.target) {
       onClose();
       onSelectProject(item.target);
+      return;
+    }
+    if (item.kind === "route" && item.target) {
+      onClose();
+      window.open(item.target, "_self");
       return;
     }
     if (item.kind === "external" && item.target) {

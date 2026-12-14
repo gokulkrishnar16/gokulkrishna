@@ -173,6 +173,27 @@ export function Ambient3DField() {
         ctx.stroke();
       }
 
+      // Draw animated telemetry pulse packets traveling along selected geodesic edges
+      if (edges.length > 0 && !reducedMotion) {
+        const pulseStep = Math.max(1, Math.floor(edges.length / 10));
+        const now = performance.now() * 0.0012;
+        for (let idx = 0; idx < edges.length; idx += pulseStep) {
+          const [aIdx, bIdx] = edges[idx];
+          const a = projected[aIdx];
+          const b = projected[bIdx];
+          const t = (now + idx * 0.23) % 1;
+          const px = a.x + (b.x - a.x) * t;
+          const py = a.y + (b.y - a.y) * t;
+          const pz = a.z + (b.z - a.z) * t;
+          if (pz < 120) {
+            ctx.fillStyle = idx % 2 === 0 ? "rgba(56, 189, 248, 0.85)" : "rgba(0, 255, 157, 0.9)";
+            ctx.beginPath();
+            ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
       // Draw orbital ring segments
       for (let ringId = 1; ringId <= 2; ringId++) {
         const ringPts = projected.filter((p) => p.ring === ringId);
