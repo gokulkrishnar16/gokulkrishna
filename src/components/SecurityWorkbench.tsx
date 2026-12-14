@@ -140,6 +140,9 @@ function generateSecurePassword(length: number, includeSymbols: boolean): string
 export function SecurityWorkbench() {
   const [activeTab, setActiveTab] = useState<WorkbenchTab>("hash");
 
+  const MAX_FILE_BYTES = 50 * 1024 * 1024;
+  const [fileError, setFileError] = useState<string | null>(null);
+
   // Tab 1: Hash & Integrity Verifier state
   const [algo, setAlgo] = useState<HashAlgo>("SHA-256");
   const [hashInput, setHashInput] = useState("linux");
@@ -188,6 +191,12 @@ export function SecurityWorkbench() {
   const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    if (file.size > MAX_FILE_BYTES) {
+      setFileError("File exceeds 50 MB client-side hashing limit.");
+      event.target.value = "";
+      return;
+    }
+    setFileError(null);
     const buffer = await file.arrayBuffer();
     setFileInfo({ name: `${file.name} (${file.size.toLocaleString()} bytes)`, bytes: new Uint8Array(buffer) });
   };
@@ -331,6 +340,12 @@ export function SecurityWorkbench() {
                     </label>
                   </div>
 
+                  {fileError && (
+                    <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 font-mono text-xs text-rose-300">
+                      {fileError}
+                    </div>
+                  )}
+
                   {fileInfo ? (
                     <div className="flex items-center justify-between rounded-xl border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-4 py-3 font-mono text-xs text-[#38BDF8]">
                       <span>File loaded: {fileInfo.name}</span>
@@ -346,6 +361,7 @@ export function SecurityWorkbench() {
                     <textarea
                       id="workbench-hash-input"
                       rows={3}
+                      maxLength={100000}
                       value={hashInput}
                       onChange={(e) => setHashInput(e.target.value)}
                       placeholder="Type text to compute checksum..."
@@ -412,6 +428,7 @@ export function SecurityWorkbench() {
                     <input
                       id="expected-hash-input"
                       type="text"
+                      maxLength={256}
                       value={expectedHash}
                       onChange={(e) => setExpectedHash(e.target.value)}
                       placeholder="Paste expected hash to verify integrity..."
@@ -468,6 +485,7 @@ export function SecurityWorkbench() {
                   <input
                     id="entropy-pw-input"
                     type="text"
+                    maxLength={256}
                     value={pwInput}
                     onChange={(e) => setPwInput(e.target.value)}
                     className="w-full rounded-xl border border-slate-800 bg-[#090C12] px-4 py-3 font-mono text-sm text-white focus:border-[#38BDF8]/60 focus:outline-none"

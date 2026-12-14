@@ -25,43 +25,69 @@ export function GitHubStatsStrip() {
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 4000);
+
     const load = async () => {
       try {
         const [reposRes, releaseRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${PROFILE.handle}/repos?per_page=100&sort=pushed`),
-          fetch(`https://api.github.com/repos/${PROFILE.handle}/linux-hash-finder/releases/latest`),
+          fetch(`https://api.github.com/users/${PROFILE.handle}/repos?per_page=100&sort=pushed`, {
+            signal: controller.signal,
+          }),
+          fetch(`https://api.github.com/repos/${PROFILE.handle}/linux-hash-finder/releases/latest`, {
+            signal: controller.signal,
+          }),
         ]);
         if (!reposRes.ok) return;
-        const repos = (await reposRes.json()) as { language?: string | null; pushed_at?: string }[];
-        const release = releaseRes.ok
-          ? ((await releaseRes.json()) as { tag_name?: string })
-          : null;
+        const rawRepos: unknown = await reposRes.json();
+        if (!Array.isArray(rawRepos)) return;
+
+        const repos = rawRepos as { language?: unknown; pushed_at?: unknown }[];
+        const rawRelease: unknown = releaseRes.ok ? await releaseRes.json() : null;
+        const tagName =
+          rawRelease &&
+          typeof rawRelease === "object" &&
+          "tag_name" in rawRelease &&
+          typeof rawRelease.tag_name === "string"
+            ? rawRelease.tag_name
+            : null;
 
         const langs = Array.from(
-          new Set(repos.map((r) => r.language).filter((l): l is string => Boolean(l)))
+          new Set(
+            repos
+              .map((r) => (typeof r.language === "string" ? r.language : null))
+              .filter((l): l is string => Boolean(l))
+          )
         );
-        const latestPush = repos[0]?.pushed_at
-          ? new Date(repos[0].pushed_at).toLocaleDateString("en-US", {
-              month: "short",
-              year: "numeric",
-            })
-          : FALLBACK_TELEMETRY.lastUpdated;
+        const firstPushed =
+          typeof repos[0]?.pushed_at === "string" ? new Date(repos[0].pushed_at) : null;
+        const latestPush =
+          firstPushed && !Number.isNaN(firstPushed.getTime())
+            ? firstPushed.toLocaleDateString("en-US", {
+                month: "short",
+                year: "numeric",
+              })
+            : FALLBACK_TELEMETRY.lastUpdated;
 
         if (!active) return;
         setTelemetry({
           publicRepos: repos.length || FALLBACK_TELEMETRY.publicRepos,
-          latestRelease: release?.tag_name || FALLBACK_TELEMETRY.latestRelease,
+          latestRelease: tagName || FALLBACK_TELEMETRY.latestRelease,
           primaryLanguages: langs.length ? langs.slice(0, 3).join(" · ") : FALLBACK_TELEMETRY.primaryLanguages,
           lastUpdated: latestPush,
           liveSynced: true,
         });
       } catch {
-        // Keep static fallback silently on offline/rate-limited clients
+        // Keep static fallback silently on offline/rate-limited/timed-out clients
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     };
     void load();
     return () => {
       active = false;
+      window.clearTimeout(timeoutId);
+      controller.abort();
     };
   }, []);
 

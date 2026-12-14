@@ -1,0 +1,5 @@
+Contact: mailto:gokulkrishnar20011@outlook.com
+Preferred-Languages: en
+Canonical: https://gokulkrishna-gkr3.vercel.app/.well-known/security.txt
+Policy: https://github.com/gokulkrishnar16/gokulkrishna
+Expires: 2027-12-31T23:59:59.000Z

@@ -368,6 +368,7 @@ export function Hero() {
                   <input
                     ref={inputRef}
                     type="text"
+                    maxLength={256}
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleKeyDown}
