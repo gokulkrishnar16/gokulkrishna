@@ -145,7 +145,9 @@ function CertificateVisualSheet({
         </div>
         <div className="relative z-10 mt-3 flex items-center justify-between border-t border-slate-300/80 pt-2 font-mono text-[9px] text-slate-700">
           <span>ID: {cert.credentialId}</span>
-          <span className="font-semibold text-white/95">TryHackMe · {cert.issueDate}</span>
+          <span className="rounded bg-[#1B2538] px-1.5 py-0.5 font-semibold text-white">
+            TryHackMe · {cert.issueDate}
+          </span>
         </div>
       </div>
     );
