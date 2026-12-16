@@ -487,6 +487,22 @@ export const CERTIFICATES: CertificateItem[] = [
     downloadName: "Gokul_Krishna_R_CodeAlpha_Certificate.pdf",
   },
   {
+    id: "tryhackme-pre-security",
+    badge: "LEARNING PATH · THM",
+    title: "Pre Security Learning Path",
+    issuer: "TryHackMe",
+    issueDate: "16/02/2026",
+    period: "7 hours 38 minutes",
+    credentialId: "THM-RSSFLK0LNG",
+    signatories: "Ben Spring (CEO) · Ashu Savani (CTO)",
+    accent: "emerald",
+    summary:
+      "Completed TryHackMe's Pre Security Learning Path covering networking fundamentals, how the web works, Linux basics, and Windows fundamentals.",
+    skills: ["Networking Fundamentals", "Web Basics", "Linux Fundamentals", "Windows Basics"],
+    pdfPath: "/certificates/tryhackme-pre-security-THM-RSSFLK0LNG.pdf",
+    downloadName: "Gokul_Krishna_R_TryHackMe_Pre_Security_THM-RSSFLK0LNG.pdf",
+  },
+  {
     id: "offenso-stego-crypto",
     badge: "WEBINAR PARTICIPATION",
     title: "Steganography vs Cryptography: The Battle of Secret Keepers",

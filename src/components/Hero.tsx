@@ -75,6 +75,7 @@ function resolveStaticCommand(raw: string): TerminalLine[] | null {
     return [
       { text: "OCSP                Offenso Certified Security Professional (ID: OHAOCSA0135)", tone: "emerald" },
       { text: "CodeAlpha           Cyber Security Virtual Internship (ID: CA/DF1/154416)", tone: "cyan" },
+      { text: "TryHackMe           Pre Security Learning Path (ID: THM-RSSFLK0LNG)", tone: "emerald" },
       { text: "Offenso Webinar     Steganography vs Cryptography (Sep 2025)", tone: "default" },
     ];
   }

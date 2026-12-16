@@ -115,6 +115,42 @@ function CertificateVisualSheet({
     );
   }
 
+  if (cert.id === "tryhackme-pre-security") {
+    return (
+      <div
+        className={`relative overflow-hidden rounded-xl border border-slate-300/80 bg-slate-100 text-slate-900 shadow-lg ${
+          large ? "p-6 sm:p-8" : "p-4"
+        }`}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 bottom-0 w-24 bg-gradient-to-br from-[#1B2538] via-[#1C3328] to-[#365314] opacity-95"
+          style={{ clipPath: "polygon(28% 0, 100% 0, 100% 100%, 0% 100%)" }}
+        />
+        <div className="relative z-10 pr-16">
+          <span className="inline-block rounded-full bg-gradient-to-r from-[#1E293B] to-[#65A30D] px-2.5 py-0.5 font-sans text-[9px] font-bold tracking-wider text-white">
+            CERTIFICATE OF COMPLETION
+          </span>
+          <p className={`mt-2.5 font-display font-bold text-slate-900 ${large ? "text-xl" : "text-sm"}`}>
+            GOKUL KRISHNA R
+          </p>
+          <p className={`mt-1 font-display font-extrabold text-slate-900 ${large ? "text-lg" : "text-xs"}`}>
+            Pre Security <span className="text-[#4D7C0F]">Learning Path</span>
+          </p>
+          {large && (
+            <p className="mt-1.5 text-xs text-slate-600">
+              Course duration: {cert.period}
+            </p>
+          )}
+        </div>
+        <div className="relative z-10 mt-3 flex items-center justify-between border-t border-slate-300/80 pt-2 font-mono text-[9px] text-slate-700">
+          <span>ID: {cert.credentialId}</span>
+          <span className="font-semibold text-white/95">TryHackMe · {cert.issueDate}</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`relative overflow-hidden rounded-xl border border-slate-300/80 bg-white text-slate-900 shadow-lg ${
@@ -177,7 +213,7 @@ export function CertificatesSection() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3" style={{ perspective: 1400 }}>
+      <div className="grid gap-6 md:grid-cols-2" style={{ perspective: 1400 }}>
         {CERTIFICATES.map((cert, index) => (
           <motion.div
             key={cert.id}
