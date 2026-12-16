@@ -71,6 +71,10 @@ export const PROFILE = {
   handle: "gokulkrishnar16",
   role: "SOC Analyst & Linux Security Tool Builder",
   headline: "Defensive security, incident triage, and offline-first forensics tools.",
+  portfolioIntro:
+    "Hi, I'm Gokul. I studied Psychology before moving into cybersecurity, which got me hooked on how attackers exploit human habits and how defenders spot them in the logs.",
+  portfolioStory:
+    "Most days I'm in a Linux terminal practicing SOC investigations, working through TryHackMe rooms, or building small offline tools for file hashing, password storage, and photo metadata checks.",
   bio: "Entry-level SOC Analyst and security tool developer based in Aluva, Kochi, India. I build privacy-first integrity, cryptography, and metadata forensics utilities while practicing vulnerability assessment, log monitoring, and secure coding across Linux environments.",
   psychologyNote:
     "My B.Sc. in Psychology adds an analytical, human-factor lens to incident investigation, social engineering defense, and alert triage.",

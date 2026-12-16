@@ -256,14 +256,14 @@ export function SecurityWorkbench() {
       <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00FF9D]">
-            {"// Live Browser-Native Proof-of-Work"}
+            {"// Try It Live"}
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Interactive Security Workbench
           </h2>
         </div>
         <p className="max-w-lg text-sm text-slate-400">
-          Test live Web Crypto hashing, entropy auditing, and Wazuh-style SOC alert triage directly in your browser with zero server uploads.
+          Check file hashes, test password strength, or walk through sample Wazuh alerts right here in your browser. Everything stays on your device.
         </p>
       </div>
 

@@ -32,9 +32,7 @@ const KNOWN_COMMANDS = [
   "focus",
   "ls",
   "projects",
-  "stack",
-  "skills",
-  "experience",
+  "certificates",
   "contact",
   "hash",
   "clear",
@@ -54,55 +52,45 @@ function resolveStaticCommand(raw: string): TerminalLine[] | null {
   if (cmd === "whoami" || cmd === "whoami && cat focus.txt") {
     return [
       { text: PROFILE.name, tone: "emerald" },
-      { text: "Role: Entry-Level SOC Analyst & Security Tool Builder", tone: "default" },
-      { text: "[1] Defensive Security, Log Analysis & Incident Triage", tone: "cyan" },
-      { text: "[2] Linux File Integrity & Metadata Forensics Utilities", tone: "cyan" },
-      { text: "[3] Vulnerability Assessment, Recon & Secure Coding", tone: "cyan" },
+      { text: "SOC Analyst & Security Tool Builder · Aluva, India", tone: "default" },
+      { text: "Building offline Linux forensics, hashing & privacy tools.", tone: "cyan" },
+      { text: 'Type "projects", "certificates", or "hash linux" to explore.', tone: "muted" },
     ];
   }
   if (cmd === "focus" || cmd === "cat focus.txt") {
     return [
-      { text: "[1] Defensive Security, Log Analysis & Incident Triage", tone: "emerald" },
-      { text: "[2] Linux File Integrity & Metadata Forensics Utilities", tone: "cyan" },
-      { text: "[3] Vulnerability Assessment, Recon & Secure Coding", tone: "default" },
+      { text: "[1] Alert triage & log investigation in Linux / Wazuh", tone: "emerald" },
+      { text: "[2] Offline file integrity & metadata forensics tools", tone: "cyan" },
+      { text: "[3] Hands-on labs on TryHackMe & secure Python coding", tone: "default" },
     ];
   }
   if (cmd === "ls" || cmd === "projects" || cmd === "ls -la ~/security-tools/") {
     return [
-      { text: "drwxr-xr-x  linux-hash-finder  [v1.2.0 · PySide6 · 12 algos · 4 tools]", tone: "emerald" },
-      { text: "drwxr-xr-x  PassForge          [Web Crypto API · SHA-256 vault]", tone: "cyan" },
-      { text: "drwxr-xr-x  exposure-log       [EXIF.js · Zero-upload GPS forensics]", tone: "default" },
-      { text: "drwxr-xr-x  wazuh-siem-lab     [Wazuh SIEM · Linux VM log triage]", tone: "muted" },
+      { text: "linux-hash-finder   v1.2.0 desktop checksum & duplicate finder (PySide6)", tone: "emerald" },
+      { text: "PassForge           Client-side password generator & SHA-256 vault", tone: "cyan" },
+      { text: "exposure-log        In-browser EXIF & GPS photo metadata checker", tone: "default" },
     ];
   }
-  if (cmd === "stack" || cmd === "skills") {
+  if (cmd === "certificates") {
     return [
-      { text: "Security: Wazuh, Nmap, Burp Suite, Wireshark, Metasploit, Hydra, John, Bandit", tone: "emerald" },
-      { text: "Systems:  Kali Linux, Ubuntu, Linux/WSL2, Windows", tone: "cyan" },
-      { text: "Code:     Python 3.10+, PySide6, JavaScript ES6, Web Crypto API", tone: "default" },
-    ];
-  }
-  if (cmd === "experience") {
-    return [
-      { text: "May 2026 - Present   Remote Cybersecurity Intern @ Codec Technologies India", tone: "emerald" },
-      { text: "Jun 2026 - Jul 2026  Cyber Security Intern @ CodeAlpha", tone: "cyan" },
-      { text: "Jul 2025 - Apr 2026  Cyber Security Training @ Offenso Hackers Academy", tone: "default" },
-      { text: "Aug 2019 - May 2022  B.Sc. Psychology @ M G University, Kottayam", tone: "muted" },
+      { text: "OCSP                Offenso Certified Security Professional (ID: OHAOCSA0135)", tone: "emerald" },
+      { text: "CodeAlpha           Cyber Security Virtual Internship (ID: CA/DF1/154416)", tone: "cyan" },
+      { text: "Offenso Webinar     Steganography vs Cryptography (Sep 2025)", tone: "default" },
     ];
   }
   if (cmd === "contact") {
     return [
       { text: `Email:    ${PROFILE.email}`, tone: "emerald" },
       { text: `Location: ${PROFILE.location}`, tone: "cyan" },
-      { text: "Channels: GitHub, LinkedIn, TryHackMe, Linktree (see bottom or Ctrl+K)", tone: "default" },
+      { text: "Links:    GitHub, LinkedIn, TryHackMe, Linktree (see footer or Ctrl+K)", tone: "default" },
     ];
   }
   if (cmd === "help") {
     return [
-      { text: "Interactive commands (Tab to autocomplete, Up/Down for history):", tone: "muted" },
-      { text: "  whoami | focus | projects | stack | experience | contact", tone: "emerald" },
-      { text: "  hash <text>   -> Compute live SHA-256 digest via Web Crypto", tone: "cyan" },
-      { text: "  clear         -> Reset terminal output", tone: "default" },
+      { text: "Commands (Tab to autocomplete, Up/Down for history):", tone: "muted" },
+      { text: "  whoami | focus | projects | certificates | contact", tone: "emerald" },
+      { text: "  hash <text>   -> Compute live SHA-256 checksum", tone: "cyan" },
+      { text: "  clear         -> Clear terminal output", tone: "default" },
     ];
   }
   return null;
@@ -246,10 +234,10 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            {PROFILE.bio}
+            {PROFILE.portfolioIntro}
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
-            {PROFILE.psychologyNote}
+            {PROFILE.portfolioStory}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -395,7 +383,7 @@ export function Hero() {
                   <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
                     Run:
                   </span>
-                  {(["whoami", "projects", "stack", "experience", "help", "clear"] as const).map(
+                  {(["whoami", "projects", "certificates", "contact", "help", "clear"] as const).map(
                     (cmd) => (
                       <button
                         key={cmd}

@@ -25,13 +25,13 @@ export function ContactFooter() {
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00FF9D]">
-                {"// Open Channel"}
+                {"// Say Hello"}
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Let&apos;s connect on security operations or open-source tooling.
+                Open to junior SOC roles and security collaborations.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-                Based in {PROFILE.location}. {PROFILE.availability}. Reach out directly by email or connect through GitHub, LinkedIn, and Linktree.
+                Based in {PROFILE.location}. If you&apos;re hiring for a SOC team or want to talk about Linux security tools, send me an email or find me on GitHub, LinkedIn, TryHackMe, and Linktree.
               </p>
             </div>
 

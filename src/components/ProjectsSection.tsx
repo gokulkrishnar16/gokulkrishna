@@ -35,14 +35,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00FF9D]">
-              {"// Flagship Security Utilities"}
+              {"// What I've Built"}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Featured Projects
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate-400">
-            Offline-first forensics, hashing, and cryptography tools built for verifiable security with zero hidden telemetry.
+            Small, practical security tools that run locally on your machine with no accounts, no tracking, and no server uploads.
           </p>
         </div>
 
