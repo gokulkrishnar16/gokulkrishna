@@ -165,14 +165,14 @@ export function CertificatesSection() {
     <section id="certificates" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
-            {"// Credentials"}
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">
+            Credentials
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Certificates
           </h2>
         </div>
-        <p className="max-w-md text-sm text-slate-400">
+        <p className="max-w-md text-[15px] leading-relaxed text-slate-300">
           Courses, internships, and technical sessions I&apos;ve completed, with the original PDFs attached if you want to verify them.
         </p>
       </div>
@@ -193,13 +193,13 @@ export function CertificatesSection() {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${BADGE_STYLE[cert.accent]}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${BADGE_STYLE[cert.accent]}`}
                     >
                       <Award className="h-3 w-3" />
                       {cert.badge}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-400">
-                      <Calendar className="h-3 w-3 text-slate-500" />
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-300">
+                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
                       {cert.issueDate}
                     </span>
                   </div>
@@ -218,10 +218,10 @@ export function CertificatesSection() {
                   <h3 className="mt-4 font-display text-lg font-bold text-white transition group-hover:text-[#00FF9D]">
                     {cert.title}
                   </h3>
-                  <p className="mt-0.5 font-mono text-xs text-[#38BDF8]">{cert.issuer}</p>
+                  <p className="mt-0.5 text-sm font-medium text-[#38BDF8]">{cert.issuer}</p>
 
                   {cert.credentialId && (
-                    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#090A0F]/90 px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#090A0F]/90 px-2.5 py-1 font-mono text-xs text-slate-200">
                       <ShieldCheck className="h-3.5 w-3.5 text-[#00FF9D]" />
                       <span>ID: {cert.credentialId}</span>
                     </div>
@@ -231,7 +231,7 @@ export function CertificatesSection() {
                     {cert.skills.slice(0, 4).map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-md border border-slate-800 bg-slate-900/70 px-2 py-0.5 font-mono text-[11px] text-slate-400"
+                        className="rounded-md border border-slate-800 bg-slate-900/80 px-2.5 py-0.5 text-xs font-medium text-slate-300"
                       >
                         {skill}
                       </span>
@@ -243,7 +243,7 @@ export function CertificatesSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedCert(cert)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs text-slate-200 transition hover:border-[#00FF9D]/60 hover:text-[#00FF9D]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-100 transition hover:border-[#00FF9D]/60 hover:text-[#00FF9D]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>Preview</span>
@@ -253,7 +253,7 @@ export function CertificatesSection() {
                     href={cert.pdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#00FF9D] px-3 py-1.5 font-mono text-xs font-semibold text-[#06120D] transition hover:bg-[#34FFB2]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#00FF9D] px-3.5 py-2 text-xs font-semibold text-[#06120D] transition hover:bg-[#34FFB2]"
                   >
                     <span>PDF</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -263,7 +263,7 @@ export function CertificatesSection() {
                     href={cert.pdfPath}
                     download={cert.downloadName}
                     aria-label={`Download ${cert.title} PDF`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-300 transition hover:border-[#38BDF8]/60 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-200 transition hover:border-[#38BDF8]/60 hover:text-white"
                   >
                     <Download className="h-3.5 w-3.5 text-[#38BDF8]" />
                   </a>
@@ -292,11 +292,11 @@ export function CertificatesSection() {
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <span className="font-mono text-xs text-[#00FF9D]">{selectedCert.badge}</span>
+                <span className="text-xs font-semibold tracking-wide text-[#00FF9D]">{selectedCert.badge}</span>
                 <h3 className="mt-1 font-display text-2xl font-bold text-white">
                   {selectedCert.title}
                 </h3>
-                <p className="mt-0.5 font-mono text-xs text-[#38BDF8]">
+                <p className="mt-0.5 text-sm font-medium text-[#38BDF8]">
                   {selectedCert.issuer} · Issued {selectedCert.issueDate}
                 </p>
               </div>
@@ -318,7 +318,7 @@ export function CertificatesSection() {
               {selectedCert.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-md border border-slate-800 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                  className="rounded-md border border-slate-800 bg-slate-900/80 px-2.5 py-1 text-xs font-medium text-slate-200"
                 >
                   {skill}
                 </span>
@@ -330,18 +330,18 @@ export function CertificatesSection() {
                 href={selectedCert.pdfPath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#00FF9D] px-4 py-2.5 font-mono text-xs font-semibold text-[#06120D] transition hover:bg-[#34FFB2]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#00FF9D] px-4 py-2.5 text-sm font-semibold text-[#06120D] transition hover:bg-[#34FFB2]"
               >
                 <span>Open Official PDF</span>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-4 w-4" />
               </a>
 
               <a
                 href={selectedCert.pdfPath}
                 download={selectedCert.downloadName}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 font-mono text-xs text-slate-200 transition hover:border-[#38BDF8]/60 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-[#38BDF8]/60 hover:text-white"
               >
-                <Download className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <Download className="h-4 w-4 text-[#38BDF8]" />
                 <span>Download PDF</span>
               </a>
             </div>

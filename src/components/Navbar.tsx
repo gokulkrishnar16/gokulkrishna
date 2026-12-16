@@ -30,44 +30,44 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
 
-        <nav className="hidden items-center gap-5 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="font-mono text-xs uppercase tracking-wider text-slate-400 transition hover:text-[#00FF9D]"
+              className="text-sm font-medium text-slate-300 transition hover:text-[#00FF9D]"
             >
               {item.label}
             </a>
           ))}
           <Link
             href="/resume"
-            className="font-mono text-xs uppercase tracking-wider text-[#38BDF8] transition hover:text-white"
+            className="text-sm font-semibold text-[#38BDF8] transition hover:text-white"
           >
             Resume
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 lg:flex">
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 lg:flex">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00FF9D] opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00FF9D]" />
             </span>
-            <span className="font-mono text-[11px] text-emerald-300">
-              AVAILABLE FOR SOC ROLES
+            <span className="text-xs font-medium tracking-wide text-emerald-300">
+              Available for SOC Roles
             </span>
           </div>
 
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 font-mono text-xs text-slate-300 transition hover:border-[#38BDF8]/60 hover:text-white"
+            className="flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-[#38BDF8]/60 hover:text-white"
             aria-label="Open command palette"
           >
             <Command className="h-3.5 w-3.5 text-[#38BDF8]" />
             <span className="hidden sm:inline">Menu</span>
-            <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
+            <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
               Ctrl+K
             </kbd>
           </button>
@@ -85,7 +85,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider text-slate-300 transition hover:bg-slate-800/60 hover:text-[#00FF9D]"
+                className="rounded-md px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800/60 hover:text-[#00FF9D]"
               >
                 {item.label}
               </a>
@@ -93,7 +93,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             <Link
               href="/resume"
               onClick={() => setMobileOpen(false)}
-              className="rounded-md px-3 py-2 font-mono text-xs uppercase tracking-wider text-[#38BDF8] transition hover:bg-slate-800/60 hover:text-white"
+              className="rounded-md px-3 py-2 text-sm font-semibold text-[#38BDF8] transition hover:bg-slate-800/60 hover:text-white"
             >
               Resume
             </Link>

@@ -255,14 +255,14 @@ export function SecurityWorkbench() {
     <section id="workbench" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00FF9D]">
-            {"// Try It Live"}
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00FF9D]">
+            Try It Live
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Interactive Security Workbench
           </h2>
         </div>
-        <p className="max-w-lg text-sm text-slate-400">
+        <p className="max-w-lg text-[15px] leading-relaxed text-slate-300">
           Check file hashes, test password strength, or walk through sample Wazuh alerts right here in your browser. Everything stays on your device.
         </p>
       </div>
@@ -276,10 +276,10 @@ export function SecurityWorkbench() {
                 role="tab"
                 aria-selected={activeTab === "hash"}
                 onClick={() => setActiveTab("hash")}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-xs transition ${
+                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   activeTab === "hash"
                     ? "border-[#00FF9D]/60 bg-[#00FF9D]/10 text-[#00FF9D]"
-                    : "border-slate-800 bg-slate-900/70 text-slate-400 hover:text-white"
+                    : "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white"
                 }`}
               >
                 <Hash className="h-3.5 w-3.5" />
@@ -291,10 +291,10 @@ export function SecurityWorkbench() {
                 role="tab"
                 aria-selected={activeTab === "entropy"}
                 onClick={() => setActiveTab("entropy")}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-xs transition ${
+                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   activeTab === "entropy"
                     ? "border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#38BDF8]"
-                    : "border-slate-800 bg-slate-900/70 text-slate-400 hover:text-white"
+                    : "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white"
                 }`}
               >
                 <KeyRound className="h-3.5 w-3.5" />
@@ -306,10 +306,10 @@ export function SecurityWorkbench() {
                 role="tab"
                 aria-selected={activeTab === "soc"}
                 onClick={() => setActiveTab("soc")}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-xs transition ${
+                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   activeTab === "soc"
                     ? "border-purple-400/60 bg-purple-500/10 text-purple-300"
-                    : "border-slate-800 bg-slate-900/70 text-slate-400 hover:text-white"
+                    : "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white"
                 }`}
               >
                 <ShieldAlert className="h-3.5 w-3.5" />
@@ -317,7 +317,7 @@ export function SecurityWorkbench() {
               </button>
             </div>
 
-            <span className="font-mono text-[11px] text-slate-500">
+            <span className="text-xs font-medium text-slate-400">
               100% Client-Side Execution
             </span>
           </div>
@@ -329,11 +329,11 @@ export function SecurityWorkbench() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <label
                       htmlFor="workbench-hash-input"
-                      className="font-mono text-xs uppercase tracking-wider text-slate-400"
+                      className="text-xs font-semibold uppercase tracking-wider text-slate-300"
                     >
                       Input Payload (Text or Local File)
                     </label>
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 font-mono text-[11px] text-[#38BDF8] transition hover:border-[#38BDF8]/60">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-[#38BDF8] transition hover:border-[#38BDF8]/60">
                       <FileUp className="h-3.5 w-3.5" />
                       <span>Choose File</span>
                       <input type="file" onChange={handleFileChange} className="hidden" />
@@ -370,7 +370,7 @@ export function SecurityWorkbench() {
                   )}
 
                   <div>
-                    <span className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                       Algorithm
                     </span>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -397,7 +397,7 @@ export function SecurityWorkbench() {
                 <div className="space-y-4 lg:col-span-6">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                         Computed {algo} Digest
                       </span>
                       <button
@@ -407,7 +407,7 @@ export function SecurityWorkbench() {
                           setCopiedHash(true);
                           setTimeout(() => setCopiedHash(false), 1500);
                         }}
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-[#38BDF8] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:underline"
                       >
                         {copiedHash ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                         <span>{copiedHash ? "Copied" : "Copy digest"}</span>
@@ -571,7 +571,7 @@ export function SecurityWorkbench() {
               <div className="grid gap-6 lg:grid-cols-12">
                 <div className="space-y-3 lg:col-span-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                       Wazuh Alert Queue
                     </span>
                     <div className="flex gap-1.5">
@@ -580,10 +580,10 @@ export function SecurityWorkbench() {
                           key={sev}
                           type="button"
                           onClick={() => setSevFilter(sev)}
-                          className={`rounded-md border px-2 py-1 font-mono text-[10px] transition ${
+                          className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold transition ${
                             sevFilter === sev
                               ? "border-[#00FF9D]/60 bg-[#00FF9D]/10 text-[#00FF9D]"
-                              : "border-slate-800 bg-slate-900 text-slate-400 hover:text-white"
+                              : "border-slate-800 bg-slate-900 text-slate-300 hover:text-white"
                           }`}
                         >
                           {sev}
@@ -607,7 +607,7 @@ export function SecurityWorkbench() {
                               : "border-slate-800/80 bg-[#090C12] hover:border-slate-700"
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                          <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                             <span
                               className={
                                 alert.severity === "CRITICAL"
@@ -619,14 +619,14 @@ export function SecurityWorkbench() {
                             >
                               {alert.severity} · {alert.ruleId}
                             </span>
-                            <span className="text-slate-500">
+                            <span className="text-slate-400">
                               {isResolved ? "TRIAGED" : alert.timestamp}
                             </span>
                           </div>
-                          <p className="mt-1.5 text-xs font-semibold text-white">
+                          <p className="mt-1.5 text-sm font-semibold text-white">
                             {alert.title}
                           </p>
-                          <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+                          <p className="mt-0.5 font-mono text-xs text-slate-400">
                             {alert.agent}
                           </p>
                         </button>
@@ -638,7 +638,7 @@ export function SecurityWorkbench() {
                 <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#090C12] p-5 lg:col-span-7">
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-3">
                     <div>
-                      <div className="flex items-center gap-2 font-mono text-[11px] text-[#38BDF8]">
+                      <div className="flex items-center gap-2 text-xs font-medium text-[#38BDF8]">
                         <Terminal className="h-3.5 w-3.5" />
                         <span>{selectedAlert.mitre}</span>
                       </div>
@@ -650,10 +650,10 @@ export function SecurityWorkbench() {
                     <button
                       type="button"
                       onClick={() => toggleTriaged(selectedAlert.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                         triagedIds.includes(selectedAlert.id)
                           ? "border-[#00FF9D]/50 bg-[#00FF9D]/10 text-[#00FF9D]"
-                          : "border-slate-700 bg-slate-900 text-slate-200 hover:border-[#00FF9D]/50"
+                          : "border-slate-700 bg-slate-900 text-slate-100 hover:border-[#00FF9D]/50"
                       }`}
                     >
                       <ShieldCheck className="h-3.5 w-3.5" />
@@ -666,20 +666,20 @@ export function SecurityWorkbench() {
                   </div>
 
                   <div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                       Raw Telemetry Event
                     </span>
-                    <pre className="mt-1.5 overflow-x-auto rounded-xl border border-slate-800 bg-[#06080D] p-3 font-mono text-[11px] leading-relaxed text-slate-300">
+                    <pre className="mt-1.5 overflow-x-auto rounded-xl border border-slate-800 bg-[#06080D] p-3 font-mono text-xs leading-relaxed text-slate-200">
                       {selectedAlert.rawLog}
                     </pre>
                   </div>
 
                   <div>
-                    <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-amber-400">
+                    <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-400">
                       <AlertTriangle className="h-3.5 w-3.5" />
                       Analyst Triage Findings
                     </span>
-                    <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
+                    <ul className="mt-2 space-y-1.5 text-sm text-slate-200">
                       {selectedAlert.triageNotes.map((note) => (
                         <li key={note}>- {note}</li>
                       ))}
@@ -687,10 +687,10 @@ export function SecurityWorkbench() {
                   </div>
 
                   <div className="rounded-xl border border-[#00FF9D]/25 bg-[#00FF9D]/5 p-3.5">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#00FF9D]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#00FF9D]">
                       Recommended Response
                     </span>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                    <p className="mt-1 text-sm leading-relaxed text-slate-100">
                       {selectedAlert.recommendedAction}
                     </p>
                   </div>
