@@ -63,6 +63,7 @@ export const PROFILE = {
   email: "gokulkrishnar20011@outlook.com",
   github: "https://github.com/gokulkrishnar16",
   linkedin: "https://www.linkedin.com/in/gokul-krishna-r-06a45136a/",
+  tryhackme: "https://tryhackme.com/p/GokulKrishnaR",
   linktree: "https://linktr.ee/gokulkrishnar",
   quote: {
     text: "Security is not a product, but a process.",

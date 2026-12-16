@@ -94,6 +94,7 @@ addInlineLinks(
     { label: "Portfolio", href: "https://gokulkrishnar.vercel.app" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/gokul-krishna-r-06a45136a/" },
     { label: "GitHub", href: "https://github.com/gokulkrishnar16" },
+    { label: "TryHackMe", href: "https://tryhackme.com/p/GokulKrishnaR" },
     { label: "Linktree", href: "https://linktr.ee/gokulkrishnar" },
   ],
   8.8

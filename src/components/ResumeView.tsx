@@ -100,6 +100,15 @@ export function ResumeView() {
             </a>
             <span aria-hidden="true">|</span>
             <a
+              href={PROFILE.tryhackme}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#38BDF8] underline decoration-sky-400/40 underline-offset-2 hover:text-white print:text-blue-700 print:decoration-blue-700"
+            >
+              TryHackMe
+            </a>
+            <span aria-hidden="true">|</span>
+            <a
               href={PROFILE.linktree}
               target="_blank"
               rel="noopener noreferrer"

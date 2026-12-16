@@ -15,3 +15,11 @@ export function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function TryHackMeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12 2C8.32 2 5.3 4.86 5.05 8.47A4.5 4.5 0 0 0 2 12.75C2 15.24 4.01 17.25 6.5 17.25h11a4.5 4.5 0 0 0 1.45-8.76C18.7 4.86 15.68 2 12 2Zm-3.2 8.2h6.4v1.6h-2.4v5.45h-1.6V11.8H8.8v-1.6Z" />
+    </svg>
+  );
+}

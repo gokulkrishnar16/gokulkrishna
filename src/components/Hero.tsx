@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Ambient3DField } from "@/components/Ambient3DField";
-import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
+import { GitHubIcon, LinkedInIcon, TryHackMeIcon } from "@/components/Icons";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 import { PROFILE } from "@/data/portfolio";
 
@@ -94,7 +94,7 @@ function resolveStaticCommand(raw: string): TerminalLine[] | null {
     return [
       { text: `Email:    ${PROFILE.email}`, tone: "emerald" },
       { text: `Location: ${PROFILE.location}`, tone: "cyan" },
-      { text: "Channels: GitHub, LinkedIn, Linktree (see bottom section or Ctrl+K)", tone: "default" },
+      { text: "Channels: GitHub, LinkedIn, TryHackMe, Linktree (see bottom or Ctrl+K)", tone: "default" },
     ];
   }
   if (cmd === "help") {
@@ -305,6 +305,17 @@ export function Hero() {
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-950/80 text-[#38BDF8] transition hover:border-slate-600 hover:text-white"
             >
               <LinkedInIcon className="h-4 w-4" />
+            </a>
+
+            <a
+              href={PROFILE.tryhackme}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TryHackMe profile"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2.5 font-mono text-xs text-rose-400 transition hover:border-rose-500/50 hover:text-rose-300"
+            >
+              <TryHackMeIcon className="h-4 w-4" />
+              <span>TryHackMe</span>
             </a>
           </div>
         </motion.div>

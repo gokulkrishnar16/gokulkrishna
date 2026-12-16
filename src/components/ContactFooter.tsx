@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Globe, Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
+import { GitHubIcon, LinkedInIcon, TryHackMeIcon } from "@/components/Icons";
 import { PROFILE } from "@/data/portfolio";
 
 export function ContactFooter() {
@@ -64,7 +64,7 @@ export function ContactFooter() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 <a
                   href={PROFILE.github}
                   target="_blank"
@@ -83,6 +83,16 @@ export function ContactFooter() {
                 >
                   <LinkedInIcon className="h-3.5 w-3.5 text-[#38BDF8]" />
                   <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3 w-3 text-slate-500" />
+                </a>
+                <a
+                  href={PROFILE.tryhackme}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-slate-950/90 px-3 py-2.5 font-mono text-xs text-slate-300 transition hover:border-rose-500/50 hover:text-white"
+                >
+                  <TryHackMeIcon className="h-3.5 w-3.5 text-rose-400" />
+                  <span>TryHackMe</span>
                   <ArrowUpRight className="h-3 w-3 text-slate-500" />
                 </a>
                 <a
