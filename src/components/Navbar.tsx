@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Command, Menu, ShieldCheck, X } from "lucide-react";
+import { Command, Menu, X } from "lucide-react";
 
 interface NavbarProps {
   onOpenCommandPalette: () => void;
@@ -21,17 +21,14 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090A0F]/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <a
-          href="#"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 text-slate-300 md:hidden"
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#00FF9D]/30 bg-[#00FF9D]/10 text-[#00FF9D] transition group-hover:border-[#00FF9D]/60 group-hover:shadow-[0_0_18px_rgba(0,255,157,0.22)]">
-            <ShieldCheck className="h-4 w-4" />
-          </span>
-          <span className="font-display text-sm font-semibold tracking-tight sm:text-base">
-            Gokul Krishna R
-          </span>
-        </a>
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
 
         <nav className="hidden items-center gap-5 md:flex" aria-label="Primary navigation">
           {NAV_LINKS.map((item) => (
@@ -73,15 +70,6 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             <kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
               Ctrl+K
             </kbd>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 text-slate-300 md:hidden"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
