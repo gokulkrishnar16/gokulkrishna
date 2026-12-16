@@ -40,6 +40,7 @@ export function CommandPalette({
     () => [
       { id: "nav-projects", group: "Navigate", label: "Featured Projects", hint: "#projects", kind: "section", target: "#projects" },
       { id: "nav-workbench", group: "Navigate", label: "Interactive Security Workbench", hint: "#workbench", kind: "section", target: "#workbench" },
+      { id: "nav-certificates", group: "Navigate", label: "Verified Certificates", hint: "#certificates", kind: "section", target: "#certificates" },
       { id: "nav-contact", group: "Navigate", label: "Contact Channels", hint: "#contact", kind: "section", target: "#contact" },
       { id: "nav-resume", group: "Navigate", label: "ATS Resume & Printable View", hint: "/resume", kind: "route", target: "/resume" },
       { id: "dl-resume", group: "Quick Action", label: "Download ATS Resume (PDF)", hint: "PDF", kind: "external", target: "/Gokul_Krishna_R_Resume.pdf" },

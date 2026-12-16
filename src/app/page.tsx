@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CertificatesSection } from "@/components/CertificatesSection";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ContactFooter } from "@/components/ContactFooter";
 import { Hero } from "@/components/Hero";
@@ -37,6 +38,7 @@ export default function HomePage() {
         <Hero />
         <ProjectsSection onSelectProject={setSelectedProjectId} />
         <SecurityWorkbench />
+        <CertificatesSection />
       </main>
       <ContactFooter />
 

@@ -50,6 +50,22 @@ export interface TimelineEntry {
   bullets: string[];
 }
 
+export interface CertificateItem {
+  id: string;
+  badge: string;
+  title: string;
+  issuer: string;
+  issueDate: string;
+  period?: string;
+  credentialId?: string;
+  signatories?: string;
+  accent: "emerald" | "cyan" | "purple";
+  summary: string;
+  skills: string[];
+  pdfPath: string;
+  downloadName: string;
+}
+
 export const PROFILE = {
   name: "Gokul Krishna R",
   handle: "gokulkrishnar16",
@@ -420,6 +436,65 @@ export const TIMELINE: TimelineEntry[] = [
     bullets: [
       "Completed coursework building structured analytical thinking, behavioral observation, and human-factor reasoning applied to social engineering defense and incident analysis.",
     ],
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "offenso-ocsp",
+    badge: "CERTIFICATION · OCSP",
+    title: "Offenso Certified Security Professional",
+    issuer: "Offenso Hackers Academy",
+    issueDate: "11/04/2026",
+    credentialId: "OHAOCSA0135",
+    signatories: "Abhijith UK (CLO) · Farhan Bin Fazil (CEO)",
+    accent: "emerald",
+    summary:
+      "Completed all course and practical assessment requirements covering Network, Web Application, Wireless, Android, Active Directory Penetration Testing, Microsoft, SIEM, SOC, and Reporting.",
+    skills: [
+      "Network & Web Pentesting",
+      "Active Directory",
+      "Wireless & Android",
+      "SIEM & SOC",
+      "Reporting",
+    ],
+    pdfPath: "/certificates/offenso-ocsp-OHAOCSA0135.pdf",
+    downloadName: "Gokul_Krishna_R_OCSP_OHAOCSA0135.pdf",
+  },
+  {
+    id: "codealpha-internship",
+    badge: "INTERNSHIP COMPLETION",
+    title: "Cyber Security Virtual Internship Program",
+    issuer: "CodeAlpha (MSME Recognized)",
+    issueDate: "21/07/2026",
+    period: "20 Jun 2026 - 20 Jul 2026",
+    credentialId: "CA/DF1/154416",
+    signatories: "Swati Sri (CEO & Founder)",
+    accent: "cyan",
+    summary:
+      "Completed the CodeAlpha Virtual Internship Program in Cyber Security, delivering Python SAST code remediation and phishing awareness training.",
+    skills: [
+      "Secure Coding Review",
+      "Bandit SAST",
+      "SQLi & Secrets Fix",
+      "Phishing Defense",
+    ],
+    pdfPath: "/certificates/codealpha-cybersecurity-internship.pdf",
+    downloadName: "Gokul_Krishna_R_CodeAlpha_Certificate.pdf",
+  },
+  {
+    id: "offenso-stego-crypto",
+    badge: "WEBINAR PARTICIPATION",
+    title: "Steganography vs Cryptography: The Battle of Secret Keepers",
+    issuer: "Offenso Hackers Academy Pvt Ltd.",
+    issueDate: "13/09/2025",
+    signatories: "Abhijith UK (CTO)",
+    accent: "purple",
+    summary:
+      "Certificate of Participation for completing the online technical webinar comparing steganography techniques and cryptographic defenses.",
+    skills: ["Cryptography", "Steganography", "Data Concealment"],
+    pdfPath: "/certificates/offenso-steganography-cryptography.pdf",
+    downloadName: "Gokul_Krishna_R_Steganography_vs_Cryptography.pdf",
   },
 ];
 
