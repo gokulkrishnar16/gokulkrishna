@@ -38,15 +38,12 @@ export function CommandPalette({
 
   const items: CommandItem[] = useMemo(
     () => [
-      { id: "nav-projects", group: "Navigate", label: "Flagship Security Tools", hint: "#projects", kind: "section", target: "#projects" },
-      { id: "nav-labs", group: "Navigate", label: "SOC Labs & Internship Case Files", hint: "#labs", kind: "section", target: "#labs" },
+      { id: "nav-projects", group: "Navigate", label: "Featured Projects", hint: "#projects", kind: "section", target: "#projects" },
       { id: "nav-workbench", group: "Navigate", label: "Interactive Security Workbench", hint: "#workbench", kind: "section", target: "#workbench" },
-      { id: "nav-skills", group: "Navigate", label: "Security Stack & OS Matrix", hint: "#skills", kind: "section", target: "#skills" },
-      { id: "nav-exp", group: "Navigate", label: "Experience & Education", hint: "#experience", kind: "section", target: "#experience" },
       { id: "nav-contact", group: "Navigate", label: "Contact Channels", hint: "#contact", kind: "section", target: "#contact" },
       { id: "nav-resume", group: "Navigate", label: "ATS Resume & Printable View", hint: "/resume", kind: "route", target: "/resume" },
       { id: "dl-resume", group: "Quick Action", label: "Download ATS Resume (PDF)", hint: "PDF", kind: "external", target: "/Gokul_Krishna_R_Resume.pdf" },
-      ...PROJECTS.map((project) => ({
+      ...PROJECTS.filter((p) => p.tier === "flagship").map((project) => ({
         id: `proj-${project.id}`,
         group: "Inspect Project",
         label: project.title,

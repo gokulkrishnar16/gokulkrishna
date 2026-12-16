@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Eye, ShieldAlert, Terminal } from "lucide-react";
+import { ArrowUpRight, Eye } from "lucide-react";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
 
@@ -29,11 +29,9 @@ const GLOW_MAP: Record<ProjectItem["accent"], string> = {
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const flagship = PROJECTS.filter((p) => p.tier === "flagship");
-  const labs = PROJECTS.filter((p) => p.tier === "lab");
 
   return (
-    <>
-      <section id="projects" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <section id="projects" className="mx-auto max-w-6xl px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00FF9D]">
@@ -146,87 +144,5 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           ))}
         </div>
       </section>
-
-      <section id="labs" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
-              {"// SOC Operations & Audits"}
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Security Labs &amp; Internship Case Files
-            </h2>
-          </div>
-          <p className="text-sm text-slate-400">
-            Blue-team SIEM monitoring, SAST code remediation, and security awareness deliverables.
-          </p>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3" style={{ perspective: 1200 }}>
-          {labs.map((lab, index) => (
-            <motion.div
-              key={lab.id}
-              initial={{ opacity: 0, y: 18, rotateX: 6 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.35, delay: index * 0.06 }}
-            >
-              <Tilt3DCard maxTilt={5} glowColor={GLOW_MAP[lab.accent]} className="rounded-2xl">
-                <article
-                  className="flex h-full flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0D1219]/90 p-5 transition hover:border-slate-600"
-                >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-                    {lab.id === "wazuh-siem-lab" ? (
-                      <Terminal className="h-3.5 w-3.5 text-[#00FF9D]" />
-                    ) : (
-                      <ShieldAlert className="h-3.5 w-3.5 text-[#38BDF8]" />
-                    )}
-                    {lab.caseNumber}
-                  </span>
-                  <span className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-slate-300">
-                    {lab.status}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 font-display text-lg font-bold text-white">
-                  {lab.title}
-                </h3>
-                <p className="mt-0.5 font-mono text-[11px] text-slate-400">{lab.subtitle}</p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  {lab.summary}
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/70 pt-4">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(lab.id)}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#00FF9D] transition hover:underline"
-                >
-                  <Eye className="h-3.5 w-3.5" />
-                  <span>Case breakdown</span>
-                </button>
-
-                {lab.links[0] && (
-                  <a
-                    href={lab.links[0].href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-slate-300 transition hover:text-white"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </div>
-                </article>
-              </Tilt3DCard>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-    </>
   );
 }

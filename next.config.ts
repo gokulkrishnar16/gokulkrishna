@@ -10,7 +10,7 @@ const CSP_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https://raw.githubusercontent.com data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.github.com",
+  "connect-src 'self'",
 ].join("; ");
 
 const SECURITY_HEADERS = [
