@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, KeyboardEvent, useRef, useState } from "react";
+import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -64,14 +64,14 @@ function resolveStaticCommand(raw: string): TerminalLine[] | null {
       { text: "[3] Hands-on labs on TryHackMe & secure Python coding", tone: "default" },
     ];
   }
-  if (cmd === "ls" || cmd === "projects" || cmd === "ls -la ~/security-tools/") {
+  if (cmd === "ls" || cmd === "project" || cmd === "projects" || cmd === "ls -la ~/security-tools/") {
     return [
       { text: "linux-hash-finder   v1.2.0 desktop checksum & duplicate finder (PySide6)", tone: "emerald" },
       { text: "PassForge           Client-side password generator & SHA-256 vault", tone: "cyan" },
       { text: "exposure-log        In-browser EXIF & GPS photo metadata checker", tone: "default" },
     ];
   }
-  if (cmd === "certificates") {
+  if (cmd === "certificate" || cmd === "certificates" || cmd === "cert" || cmd === "certs") {
     return [
       { text: "OCSP                Offenso Certified Security Professional (ID: OHAOCSA0135)", tone: "emerald" },
       { text: "CodeAlpha           Cyber Security Virtual Internship (ID: CA/DF1/154416)", tone: "cyan" },
@@ -79,14 +79,15 @@ function resolveStaticCommand(raw: string): TerminalLine[] | null {
       { text: "Kerala Police       Cyber First Responder (ID: 87713000033726379)", tone: "cyan" },
     ];
   }
-  if (cmd === "contact") {
+  if (cmd === "contact" || cmd === "contacts" || cmd === "email" || cmd === "links") {
     return [
-      { text: `Email:    ${PROFILE.email}`, tone: "emerald" },
-      { text: `Location: ${PROFILE.location}`, tone: "cyan" },
-      { text: "Links:    GitHub, LinkedIn, TryHackMe, Linktree (see footer or Ctrl+K)", tone: "default" },
+      { text: `Email:     ${PROFILE.email}`, tone: "emerald" },
+      { text: `Location:  ${PROFILE.location}`, tone: "cyan" },
+      { text: `GitHub:    ${PROFILE.github}`, tone: "default" },
+      { text: `TryHackMe: ${PROFILE.tryhackme}`, tone: "default" },
     ];
   }
-  if (cmd === "help") {
+  if (cmd === "help" || cmd === "?") {
     return [
       { text: "Commands (Tab to autocomplete, Up/Down for history):", tone: "muted" },
       { text: "  whoami | focus | projects | certificates | contact", tone: "emerald" },
@@ -116,12 +117,14 @@ export function Hero() {
   const appendEntry = (command: string, lines: TerminalLine[]) => {
     const id = nextIdRef.current++;
     setEntries((prev) => [...prev.slice(-4), { id, command, lines }]);
-    setTimeout(() => {
-      if (logContainerRef.current) {
-        logContainerRef.current.scrollTop = logContainerRef.current.scrollHeight;
-      }
-    }, 20);
   };
+
+  useEffect(() => {
+    const el = logContainerRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [entries]);
 
   const executeCommand = async (rawCommand: string) => {
     const trimmed = rawCommand.trim();
@@ -362,11 +365,13 @@ export function Hero() {
           transition={{ duration: 0.55, delay: 0.12 }}
           className="lg:col-span-6"
         >
-          <Tilt3DCard maxTilt={5} glowColor="rgba(56, 189, 248, 0.16)" className="rounded-2xl">
-            <div
-              onClick={() => inputRef.current?.focus()}
-              className="relative cursor-text overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0B0F16] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.9)]"
-            >
+          <Tilt3DCard
+            maxTilt={0}
+            preserveDepth={false}
+            glowColor="rgba(56, 189, 248, 0.16)"
+            className="rounded-2xl"
+          >
+            <div className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0B0F16] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.9)]">
               <div
                 aria-hidden="true"
                 className="animate-scanline pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-transparent via-[#00FF9D]/[0.045] to-transparent"
@@ -386,7 +391,8 @@ export function Hero() {
 
               <div
                 ref={logContainerRef}
-                className="h-[250px] overflow-y-auto p-5 font-mono text-xs leading-relaxed sm:text-[13px]"
+                onClick={() => inputRef.current?.focus()}
+                className="h-[250px] cursor-text overflow-y-auto p-5 font-mono text-xs leading-relaxed sm:text-[13px]"
               >
                 {entries.map((entry) => (
                   <motion.div
