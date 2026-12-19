@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
@@ -126,14 +127,22 @@ export function CommandPalette({
   };
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16 }}
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
       onClick={onClose}
     >
-      <div
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: -12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: -10 }}
+        transition={{ type: "spring", stiffness: 320, damping: 26 }}
         className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0F141C] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -198,7 +207,7 @@ export function CommandPalette({
             </ul>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

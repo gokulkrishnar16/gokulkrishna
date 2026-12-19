@@ -31,12 +31,43 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle cyber grid background */
+/* Subtle cyber grid background with gentle ambient drift */
+@keyframes cyber-grid-drift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 48px 48px, 48px 48px;
+  }
+}
+
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 255, 157, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 157, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
+  animation: cyber-grid-drift 18s linear infinite;
+}
+
+.animate-scanline {
+  animation: scanline-sweep 6.5s ease-in-out infinite;
 }
 
 /* Custom scrollbar */
@@ -58,6 +89,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .cyber-grid,
+  .animate-scanline {
+    animation: none !important;
   }
 }
 

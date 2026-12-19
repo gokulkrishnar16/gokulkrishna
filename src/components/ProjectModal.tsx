@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Code2, ImageIcon, Lock, Shield, X } from "lucide-react";
 import { ProjectItem } from "@/data/portfolio";
 
@@ -28,14 +29,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const activeShot = screenshots[activeShotIndex] ?? screenshots[0];
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18 }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={`${project.title} details`}
       onClick={onClose}
     >
-      <div
+      <motion.div
+        initial={{ opacity: 0, scale: 0.93, y: 16, rotateX: 8 }}
+        animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 10 }}
+        transition={{ type: "spring", stiffness: 280, damping: 24 }}
+        style={{ perspective: 1200 }}
         className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0F141C] p-6 shadow-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
@@ -108,12 +118,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
             <div className="overflow-hidden rounded-lg border border-slate-800 bg-black/50">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={activeShot.src}
-                alt={`${project.title} - ${activeShot.label}`}
-                className="max-h-72 w-full object-contain"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeShot.src}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.2 }}
+                  src={activeShot.src}
+                  alt={`${project.title} - ${activeShot.label}`}
+                  className="max-h-72 w-full object-contain"
+                />
+              </AnimatePresence>
             </div>
           </div>
         )}
@@ -235,7 +251,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             ))}
           </div>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

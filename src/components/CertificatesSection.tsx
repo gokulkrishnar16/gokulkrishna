@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Award, Calendar, Download, ExternalLink, Eye, ShieldCheck, X } from "lucide-react";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 import { CERTIFICATES, CertificateItem } from "@/data/portfolio";
@@ -205,7 +205,13 @@ export function CertificatesSection() {
 
   return (
     <section id="certificates" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.45 }}
+        className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+      >
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">
             Credentials
@@ -217,7 +223,7 @@ export function CertificatesSection() {
         <p className="max-w-md text-[15px] leading-relaxed text-slate-300">
           Courses, internships, and technical sessions I&apos;ve completed, with the original PDFs attached if you want to verify them.
         </p>
-      </div>
+      </motion.div>
 
       <div className="grid gap-6 md:grid-cols-2" style={{ perspective: 1400 }}>
         {CERTIFICATES.map((cert, index) => (
@@ -251,10 +257,14 @@ export function CertificatesSection() {
                     type="button"
                     onClick={() => setSelectedCert(cert)}
                     style={{ transform: "translateZ(26px)" }}
-                    className="mt-4 block w-full text-left transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="relative mt-4 block w-full overflow-hidden rounded-xl text-left transition-transform duration-300 group-hover:scale-[1.025]"
                     aria-label={`Preview ${cert.title} certificate`}
                   >
                     <CertificateVisualSheet cert={cert} />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
+                    />
                   </button>
 
                   <h3 className="mt-4 font-display text-lg font-bold text-white transition group-hover:text-[#00FF9D]">
@@ -282,33 +292,39 @@ export function CertificatesSection() {
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-4">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => setSelectedCert(cert)}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-100 transition hover:border-[#00FF9D]/60 hover:text-[#00FF9D]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>Preview</span>
-                  </button>
+                  </motion.button>
 
-                  <a
+                  <motion.a
                     href={cert.pdfPath}
                     target="_blank"
                     rel="noopener noreferrer"
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#00FF9D] px-3.5 py-2 text-xs font-semibold text-[#06120D] transition hover:bg-[#34FFB2]"
                   >
                     <span>PDF</span>
                     <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                  </motion.a>
 
-                  <a
+                  <motion.a
                     href={cert.pdfPath}
                     download={cert.downloadName}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.95 }}
                     aria-label={`Download ${cert.title} PDF`}
                     className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-200 transition hover:border-[#38BDF8]/60 hover:text-white"
                   >
                     <Download className="h-3.5 w-3.5 text-[#38BDF8]" />
-                  </a>
+                  </motion.a>
                 </div>
               </article>
             </Tilt3DCard>
@@ -316,22 +332,28 @@ export function CertificatesSection() {
         ))}
       </div>
 
-      {selectedCert && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedCert.title} certificate preview`}
-          onClick={() => setSelectedCert(null)}
-        >
+      <AnimatePresence>
+        {selectedCert && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, rotateX: 12 }}
-            animate={{ opacity: 1, scale: 1, rotateX: 0 }}
-            transition={{ type: "spring", stiffness: 260, damping: 22 }}
-            style={{ perspective: 1200 }}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0F141C] p-6 shadow-2xl sm:p-8"
-            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedCert.title} certificate preview`}
+            onClick={() => setSelectedCert(null)}
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 14, rotateX: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 8 }}
+              transition={{ type: "spring", stiffness: 260, damping: 22 }}
+              style={{ perspective: 1200 }}
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0F141C] p-6 shadow-2xl sm:p-8"
+              onClick={(e) => e.stopPropagation()}
+            >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <span className="text-xs font-semibold tracking-wide text-[#00FF9D]">{selectedCert.badge}</span>
@@ -390,9 +412,10 @@ export function CertificatesSection() {
                 <span>Download PDF</span>
               </a>
             </div>
+            </motion.div>
           </motion.div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </section>
   );
 }

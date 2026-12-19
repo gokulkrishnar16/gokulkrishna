@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { CertificatesSection } from "@/components/CertificatesSection";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ContactFooter } from "@/components/ContactFooter";
@@ -42,21 +43,25 @@ export default function HomePage() {
       </main>
       <ContactFooter />
 
-      {paletteOpen && (
-        <CommandPalette
-          open={paletteOpen}
-          onClose={() => setPaletteOpen(false)}
-          onSelectProject={setSelectedProjectId}
-        />
-      )}
+      <AnimatePresence>
+        {paletteOpen && (
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            onSelectProject={setSelectedProjectId}
+          />
+        )}
+      </AnimatePresence>
 
-      {selectedProject && (
-        <ProjectModal
-          key={selectedProject.id}
-          project={selectedProject}
-          onClose={() => setSelectedProjectId(null)}
-        />
-      )}
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectModal
+            key={selectedProject.id}
+            project={selectedProject}
+            onClose={() => setSelectedProjectId(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

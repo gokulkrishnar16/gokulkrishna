@@ -1,6 +1,7 @@
 "use client";
 
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertTriangle,
   Check,
@@ -253,7 +254,13 @@ export function SecurityWorkbench() {
 
   return (
     <section id="workbench" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.45 }}
+        className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end"
+      >
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#00FF9D]">
             Try It Live
@@ -265,10 +272,15 @@ export function SecurityWorkbench() {
         <p className="max-w-lg text-[15px] leading-relaxed text-slate-300">
           Check file hashes, test password strength, or walk through sample Wazuh alerts right here in your browser. Everything stays on your device.
         </p>
-      </div>
+      </motion.div>
 
-      <Tilt3DCard maxTilt={2.5} glowColor="rgba(0, 255, 157, 0.1)" className="rounded-3xl">
-        <div className="overflow-hidden rounded-3xl border border-slate-800 bg-[#0D121A] shadow-2xl">
+      <Tilt3DCard
+        maxTilt={0}
+        preserveDepth={false}
+        glowColor="rgba(0, 255, 157, 0.1)"
+        className="rounded-3xl"
+      >
+        <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-[#0D121A] shadow-2xl">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 bg-[#111722] px-4 py-3 sm:px-6">
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Security workbench modules">
               <button
@@ -276,14 +288,21 @@ export function SecurityWorkbench() {
                 role="tab"
                 aria-selected={activeTab === "hash"}
                 onClick={() => setActiveTab("hash")}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`relative inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   activeTab === "hash"
-                    ? "border-[#00FF9D]/60 bg-[#00FF9D]/10 text-[#00FF9D]"
+                    ? "border-[#00FF9D]/60 text-[#00FF9D]"
                     : "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white"
                 }`}
               >
-                <Hash className="h-3.5 w-3.5" />
-                <span>Hash &amp; Integrity Verifier</span>
+                {activeTab === "hash" && (
+                  <motion.span
+                    layoutId="workbench-tab-highlight"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 -z-0 rounded-[11px] bg-[#00FF9D]/10"
+                  />
+                )}
+                <Hash className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">Hash &amp; Integrity Verifier</span>
               </button>
 
               <button
@@ -291,14 +310,21 @@ export function SecurityWorkbench() {
                 role="tab"
                 aria-selected={activeTab === "entropy"}
                 onClick={() => setActiveTab("entropy")}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`relative inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   activeTab === "entropy"
-                    ? "border-[#38BDF8]/60 bg-[#38BDF8]/10 text-[#38BDF8]"
+                    ? "border-[#38BDF8]/60 text-[#38BDF8]"
                     : "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white"
                 }`}
               >
-                <KeyRound className="h-3.5 w-3.5" />
-                <span>Entropy &amp; Key Generator</span>
+                {activeTab === "entropy" && (
+                  <motion.span
+                    layoutId="workbench-tab-highlight"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 -z-0 rounded-[11px] bg-[#38BDF8]/10"
+                  />
+                )}
+                <KeyRound className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">Entropy &amp; Key Generator</span>
               </button>
 
               <button
@@ -306,25 +332,41 @@ export function SecurityWorkbench() {
                 role="tab"
                 aria-selected={activeTab === "soc"}
                 onClick={() => setActiveTab("soc")}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`relative inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   activeTab === "soc"
-                    ? "border-purple-400/60 bg-purple-500/10 text-purple-300"
+                    ? "border-purple-400/60 text-purple-300"
                     : "border-slate-800 bg-slate-900/70 text-slate-300 hover:text-white"
                 }`}
               >
-                <ShieldAlert className="h-3.5 w-3.5" />
-                <span>SOC Alert Triage Sim</span>
+                {activeTab === "soc" && (
+                  <motion.span
+                    layoutId="workbench-tab-highlight"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 -z-0 rounded-[11px] bg-purple-500/10"
+                  />
+                )}
+                <ShieldAlert className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">SOC Alert Triage Sim</span>
               </button>
             </div>
 
-            <span className="text-xs font-medium text-slate-400">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-400">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00FF9D]" />
               100% Client-Side Execution
             </span>
           </div>
 
           <div className="p-6 sm:p-8">
+            <AnimatePresence mode="wait">
             {activeTab === "hash" && (
-              <div className="grid gap-6 lg:grid-cols-12">
+              <motion.div
+                key="tab-hash"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-6 lg:grid-cols-12"
+              >
                 <div className="space-y-4 lg:col-span-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <label
@@ -439,27 +481,44 @@ export function SecurityWorkbench() {
                   <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0A0E15] px-4 py-3">
                     <span className="font-mono text-xs text-slate-400">Integrity Verdict</span>
                     {hashMatchState === "match" && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00FF9D]/40 bg-[#00FF9D]/10 px-3 py-1 font-mono text-xs font-semibold text-[#00FF9D]">
+                      <motion.span
+                        key="verdict-match"
+                        initial={{ scale: 0.9, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#00FF9D]/40 bg-[#00FF9D]/10 px-3 py-1 font-mono text-xs font-semibold text-[#00FF9D]"
+                      >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         MATCH
-                      </span>
+                      </motion.span>
                     )}
                     {hashMatchState === "mismatch" && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-1 font-mono text-xs font-semibold text-rose-400">
+                      <motion.span
+                        key="verdict-mismatch"
+                        initial={{ scale: 0.9, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-1 font-mono text-xs font-semibold text-rose-400"
+                      >
                         <XCircle className="h-3.5 w-3.5" />
                         MISMATCH
-                      </span>
+                      </motion.span>
                     )}
                     {hashMatchState === "idle" && (
                       <span className="font-mono text-xs text-slate-500">Awaiting target hash</span>
                     )}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {activeTab === "entropy" && (
-              <div className="grid gap-6 lg:grid-cols-12">
+              <motion.div
+                key="tab-entropy"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-6 lg:grid-cols-12"
+              >
                 <div className="space-y-4 lg:col-span-6">
                   <div className="flex items-center justify-between">
                     <label
@@ -564,11 +623,18 @@ export function SecurityWorkbench() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {activeTab === "soc" && (
-              <div className="grid gap-6 lg:grid-cols-12">
+              <motion.div
+                key="tab-soc"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-6 lg:grid-cols-12"
+              >
                 <div className="space-y-3 lg:col-span-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
@@ -635,7 +701,13 @@ export function SecurityWorkbench() {
                   </div>
                 </div>
 
-                <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#090C12] p-5 lg:col-span-7">
+                <motion.div
+                  key={selectedAlert.id}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="space-y-4 rounded-2xl border border-slate-800 bg-[#090C12] p-5 lg:col-span-7"
+                >
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-3">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-medium text-[#38BDF8]">
@@ -647,8 +719,10 @@ export function SecurityWorkbench() {
                       </h3>
                     </div>
 
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => toggleTriaged(selectedAlert.id)}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                         triagedIds.includes(selectedAlert.id)
@@ -662,7 +736,7 @@ export function SecurityWorkbench() {
                           ? "Marked Triaged"
                           : "Mark Triaged"}
                       </span>
-                    </button>
+                    </motion.button>
                   </div>
 
                   <div>
@@ -694,9 +768,10 @@ export function SecurityWorkbench() {
                       {selectedAlert.recommendedAction}
                     </p>
                   </div>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         </div>
       </Tilt3DCard>

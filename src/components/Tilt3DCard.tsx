@@ -8,6 +8,7 @@ interface Tilt3DCardProps {
   className?: string;
   maxTilt?: number;
   glowColor?: string;
+  preserveDepth?: boolean;
 }
 
 export function Tilt3DCard({
@@ -15,6 +16,7 @@ export function Tilt3DCard({
   className = "",
   maxTilt = 7,
   glowColor = "rgba(0, 255, 157, 0.14)",
+  preserveDepth = true,
 }: Tilt3DCardProps) {
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
@@ -55,7 +57,7 @@ export function Tilt3DCard({
         style={{
           rotateX: springX,
           rotateY: springY,
-          transformStyle: "preserve-3d",
+          transformStyle: preserveDepth ? "preserve-3d" : "flat",
         }}
         className={`relative h-full will-change-transform ${className}`}
       >
@@ -64,7 +66,14 @@ export function Tilt3DCard({
           style={{ background: glareBg, opacity: springOpacity }}
           className="pointer-events-none absolute inset-0 z-10 rounded-[inherit]"
         />
-        <div style={{ transform: "translateZ(14px)", transformStyle: "preserve-3d" }} className="h-full">
+        <div
+          style={
+            preserveDepth
+              ? { transform: "translateZ(14px)", transformStyle: "preserve-3d" }
+              : undefined
+          }
+          className="h-full"
+        >
           {children}
         </div>
       </motion.div>

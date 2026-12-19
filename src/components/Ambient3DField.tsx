@@ -96,20 +96,35 @@ export function Ambient3DField() {
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
     let angleY = 0;
-    const angleX = 0.28;
+    let ringPhase = 0;
+    let pulsePhase = 0;
+    const baseAngleX = 0.28;
 
-    const renderFrame = () => {
+    // Floating depth-parallax ambient nodes
+    const dustNodes = Array.from({ length: 28 }, (_, idx) => ({
+      xFactor: ((idx * 37) % 100) / 100,
+      yFactor: ((idx * 53) % 100) / 100,
+      speed: 0.00018 + (idx % 5) * 0.00007,
+      phase: idx * 0.7,
+      size: 1 + (idx % 3) * 0.45,
+      cyan: idx % 2 === 0,
+    }));
+
+    const renderFrame = (timestamp = 0) => {
       ctx.clearRect(0, 0, width, height);
 
       mouseX += (targetMouseX - mouseX) * 0.05;
       mouseY += (targetMouseY - mouseY) * 0.05;
 
       if (!reducedMotion) {
-        angleY += 0.0042;
+        angleY += 0.0052;
+        ringPhase += 0.0075;
+        pulsePhase = (pulsePhase + 0.0045) % 1;
       }
 
-      const rx = angleX + mouseY * 0.6;
-      const ry = angleY + mouseX * 0.85;
+      const dynamicTiltX = reducedMotion ? 0 : Math.sin(ringPhase * 0.55) * 0.14;
+      const rx = baseAngleX + dynamicTiltX + mouseY * 0.65;
+      const ry = angleY + mouseX * 0.9;
       const cosX = Math.cos(rx);
       const sinX = Math.sin(rx);
       const cosY = Math.cos(ry);
@@ -118,6 +133,36 @@ export function Ambient3DField() {
       const centerX = width >= 1024 ? width * 0.76 : width * 0.5;
       const centerY = height * 0.5;
       const focal = 560;
+
+      // Ambient drifting particles across hero viewport
+      for (const dust of dustNodes) {
+        const dx =
+          ((dust.xFactor * width + timestamp * dust.speed * 18 + mouseX * 26) % width + width) %
+          width;
+        const dy =
+          ((dust.yFactor * height + Math.sin(timestamp * 0.001 + dust.phase) * 16 + mouseY * 18) %
+            height +
+            height) %
+          height;
+        const twinkle = 0.25 + 0.35 * Math.sin(timestamp * 0.002 + dust.phase);
+        ctx.fillStyle = dust.cyan
+          ? `rgba(56, 189, 248, ${twinkle})`
+          : `rgba(0, 255, 157, ${twinkle})`;
+        ctx.beginPath();
+        ctx.arc(dx, dy, dust.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Expanding subtle sonar pulse ring from the 3D core
+      if (!reducedMotion) {
+        const sonarRadius = 60 + pulsePhase * 290;
+        const sonarAlpha = (1 - pulsePhase) * 0.14;
+        ctx.strokeStyle = `rgba(0, 255, 157, ${sonarAlpha})`;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, sonarRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       // Subtle 3D perspective floor grid
       ctx.save();
@@ -142,12 +187,29 @@ export function Ambient3DField() {
       ctx.restore();
 
       const projected = nodes.map((node) => {
+        let nx = node.x;
+        let ny = node.y;
+        let nz = node.z;
+
+        // Give orbital rings independent 3D precession
+        if (node.ring === 1) {
+          const c = Math.cos(ringPhase);
+          const s = Math.sin(ringPhase);
+          nx = node.x * c - node.z * s;
+          nz = node.z * c + node.x * s;
+        } else if (node.ring === 2) {
+          const c = Math.cos(-ringPhase * 0.7);
+          const s = Math.sin(-ringPhase * 0.7);
+          ny = node.y * c - node.z * s;
+          nz = node.z * c + node.y * s;
+        }
+
         // Rotate around Y
-        const x1 = node.x * cosY - node.z * sinY;
-        const z1 = node.z * cosY + node.x * sinY;
+        const x1 = nx * cosY - nz * sinY;
+        const z1 = nz * cosY + nx * sinY;
         // Rotate around X
-        const y2 = node.y * cosX - z1 * sinX;
-        const z2 = z1 * cosX + node.y * sinX;
+        const y2 = ny * cosX - z1 * sinX;
+        const z2 = z1 * cosX + ny * sinX;
 
         const scale = focal / (focal + z2 + 220);
         return {
