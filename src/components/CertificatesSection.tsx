@@ -155,33 +155,37 @@ function CertificateVisualSheet({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border border-slate-300/80 bg-white text-slate-900 shadow-lg ${
+      className={`relative overflow-hidden rounded-xl border border-blue-900/40 bg-[#f8fafc] text-slate-900 shadow-lg ${
         large ? "p-6 sm:p-8" : "p-4"
       }`}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-400" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-[#0f2b5b] via-[#1d4ed8] to-[#dc2626]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-[#dc2626] via-[#1d4ed8] to-[#0f2b5b]" />
       <div className="mt-1 flex items-center justify-between border-b border-slate-200 pb-2">
-        <span className="font-mono text-[9px] font-bold tracking-wider text-blue-700">
-          OFFENSO HACKERS ACADEMY
+        <span className="font-mono text-[9px] font-bold tracking-wider text-[#0f2b5b]">
+          KERALA POLICE · CYBER DIVISION
         </span>
-        <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-blue-700">
-          WEBINAR
+        <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-blue-800">
+          CLiCK
         </span>
       </div>
       <div className="mt-3 text-center">
-        <p className={`font-display font-bold tracking-wider text-slate-900 ${large ? "text-base" : "text-[11px]"}`}>
-          CERTIFICATE OF PARTICIPATION
+        <p className={`font-display font-bold tracking-wider text-slate-800 ${large ? "text-xs" : "text-[9px]"}`}>
+          CERTIFICATE OF COMPLETION
         </p>
-        <p className={`mt-1 font-display font-bold text-slate-900 ${large ? "text-xl" : "text-sm"}`}>
-          GOKUL KRISHNA R
+        <p className={`mt-1 font-display font-extrabold tracking-tight text-red-600 ${large ? "text-xl" : "text-sm"}`}>
+          CYBER FIRST RESPONDER
         </p>
-        <p className="mt-1 font-sans text-[10px] font-medium text-blue-600">
-          Steganography vs Cryptography - The Battle of secret keepers
+        <p className={`mt-1.5 font-display font-bold text-slate-900 ${large ? "text-lg" : "text-xs"}`}>
+          Gokul Krishna R
+        </p>
+        <p className="mt-1 font-mono text-[8px] font-semibold tracking-wider text-[#0f2b5b]">
+          BE SMART. BE SAFE. BE RESPONSIBLE.
         </p>
       </div>
-      <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-2 font-mono text-[9px] text-slate-600">
-        <span>{cert.signatories}</span>
-        <span>Issued: {cert.issueDate}</span>
+      <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-200 pt-2 font-mono text-[9px] text-slate-600">
+        <span className="truncate">{cert.signatories}</span>
+        <span className="shrink-0 font-semibold text-slate-800">ID: {cert.credentialId}</span>
       </div>
     </div>
   );
@@ -335,7 +339,10 @@ export function CertificatesSection() {
                   {selectedCert.title}
                 </h3>
                 <p className="mt-0.5 text-sm font-medium text-[#38BDF8]">
-                  {selectedCert.issuer} · Issued {selectedCert.issueDate}
+                  {selectedCert.issuer}
+                  {selectedCert.issueDate === "Verified"
+                    ? " · Verified Credential"
+                    : ` · Issued ${selectedCert.issueDate}`}
                 </p>
               </div>
               <button
