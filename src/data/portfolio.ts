@@ -76,6 +76,8 @@ export const PROFILE = {
   portfolioStory:
     "Most days I'm in a Linux terminal practicing SOC investigations, working through TryHackMe rooms, or building small offline tools for file hashing, password storage, and photo metadata checks.",
   bio: "Entry-level SOC Analyst and security tool developer based in Aluva, Kochi, India. I build privacy-first integrity, cryptography, and metadata forensics utilities while practicing vulnerability assessment, log monitoring, and secure coding across Linux environments.",
+  resumeSummary:
+    "Entry-level SOC Analyst and security tool developer based in Aluva, Kochi, India. Hands-on experience in Wazuh SIEM log monitoring, vulnerability assessment, network reconnaissance, Python SAST remediation (Bandit), and building offline-first integrity and metadata forensics utilities. B.Sc. in Psychology strengthens analytical triage and human-layer social engineering defense.",
   psychologyNote:
     "My B.Sc. in Psychology adds an analytical, human-factor lens to incident investigation, social engineering defense, and alert triage.",
   location: "Aluva, Kochi, Kerala, India",
@@ -427,9 +429,8 @@ export const TIMELINE: TimelineEntry[] = [
     org: "Offenso Hackers Academy",
     type: "training",
     bullets: [
-      "Hands-on labs with Nmap, Wireshark, Burp Suite, Hydra, John the Ripper, and Metasploit.",
-      "Completed the TryHackMe Pre Security Learning Path.",
-      'Attended "Think Like A Hacker" and "Steganography vs Cryptography: The Battle of Secret Keepers" webinars.',
+      "Hands-on labs with Nmap, Wireshark, Burp Suite, Hydra, John the Ripper, and Metasploit covering network, web, Active Directory, and SIEM workflows.",
+      'Attended "Think Like A Hacker" technical workshop at Offenso Hackers Academy.',
     ],
   },
   {
@@ -520,8 +521,6 @@ export const CERTIFICATES: CertificateItem[] = [
 ];
 
 export const CERTIFICATIONS_AND_HIGHLIGHTS = [
-  "Completed Pre Security Learning Path on TryHackMe",
-  'Attended "Think Like A Hacker" webinar at Offenso Hackers Academy',
-  'Attended "Steganography vs Cryptography" webinar at Offenso Hackers Academy',
-  "Maintainer of 3 open-source offline-first security & forensics utilities on GitHub",
+  "Completed Pre Security Learning Path on TryHackMe (Networking, Web Basics, Linux & Windows fundamentals)",
+  "Maintainer of 3 open-source offline-first security and forensics utilities on GitHub (Linux Hash Finder, PassForge, Exposure Log)",
 ];

@@ -8,51 +8,74 @@ const outPath = path.join(outDir, "Gokul_Krishna_R_Resume.pdf");
 
 const doc = new PDFDocument({
   size: "LETTER",
-  margins: { top: 30, bottom: 28, left: 40, right: 40 },
+  margins: { top: 34, bottom: 30, left: 42, right: 42 },
   info: {
     Title: "Gokul Krishna R - SOC Analyst & Cybersecurity Resume",
     Author: "Gokul Krishna R",
     Subject: "ATS-Friendly Cybersecurity & SOC Analyst Resume",
     Keywords:
-      "SOC Analyst, Cybersecurity, Wazuh SIEM, Nmap, Burp Suite, Wireshark, Python, Linux, Forensics",
+      "SOC Analyst, Cybersecurity, Wazuh SIEM, Nmap, Burp Suite, Wireshark, Python, Linux, Forensics, TryHackMe",
   },
 });
 
 const stream = fs.createWriteStream(outPath);
 doc.pipe(stream);
 
-const COLOR_TEXT = "#111827";
-const COLOR_MUTED = "#374151";
+const COLOR_TEXT = "#0F172A";
+const COLOR_MUTED = "#475569";
 const COLOR_RULE = "#CBD5E1";
 const COLOR_LINK = "#1D4ED8";
 
 const PAGE_WIDTH = doc.page.width - doc.page.margins.left - doc.page.margins.right;
 
 function sectionHeader(title) {
-  doc.moveDown(0.38);
-  doc.font("Helvetica-Bold").fontSize(9.8).fillColor(COLOR_TEXT).text(title.toUpperCase());
-  const y = doc.y + 1.5;
+  doc.moveDown(0.5);
+  doc.font("Helvetica-Bold").fontSize(10.2).fillColor(COLOR_TEXT).text(title.toUpperCase());
+  const y = doc.y + 2;
   doc
     .moveTo(doc.page.margins.left, y)
     .lineTo(doc.page.margins.left + PAGE_WIDTH, y)
-    .lineWidth(0.7)
+    .lineWidth(0.8)
     .strokeColor(COLOR_RULE)
     .stroke();
-  doc.moveDown(0.28);
+  doc.moveDown(0.35);
 }
 
 function addBullet(text) {
   doc
     .font("Helvetica")
-    .fontSize(8.8)
+    .fontSize(9.2)
     .fillColor(COLOR_TEXT)
-    .text(`• ${text}`, {
-      indent: 7,
-      lineGap: 1.1,
+    .text(`- ${text}`, {
+      indent: 6,
+      lineGap: 1.5,
     });
 }
 
-function addInlineLinks(items, fontSize = 8.7) {
+function addRoleHeader(title, org, dates) {
+  const rowY = doc.y;
+  doc
+    .font("Helvetica-Bold")
+    .fontSize(9.8)
+    .fillColor(COLOR_TEXT)
+    .text(title, doc.page.margins.left, rowY, { continued: true });
+  doc
+    .font("Helvetica")
+    .fontSize(9.2)
+    .fillColor(COLOR_MUTED)
+    .text(`  |  ${org}`, { continued: false });
+  doc
+    .font("Helvetica")
+    .fontSize(9)
+    .fillColor(COLOR_MUTED)
+    .text(dates, doc.page.margins.left, rowY + 0.5, {
+      align: "right",
+      width: PAGE_WIDTH,
+    });
+  doc.moveDown(0.15);
+}
+
+function addInlineLinks(items, fontSize = 9.1) {
   items.forEach((item, idx) => {
     const isLast = idx === items.length - 1;
     doc
@@ -79,13 +102,13 @@ function addInlineLinks(items, fontSize = 8.7) {
 }
 
 // Header
-doc.font("Helvetica-Bold").fontSize(16.5).fillColor(COLOR_TEXT).text("GOKUL KRISHNA R");
+doc.font("Helvetica-Bold").fontSize(18).fillColor(COLOR_TEXT).text("GOKUL KRISHNA R");
 doc
   .font("Helvetica")
-  .fontSize(9.8)
+  .fontSize(10.2)
   .fillColor(COLOR_MUTED)
   .text("Entry-Level SOC Analyst | Cybersecurity & Linux Security Tool Builder");
-doc.moveDown(0.18);
+doc.moveDown(0.25);
 
 addInlineLinks(
   [
@@ -97,18 +120,19 @@ addInlineLinks(
     { label: "TryHackMe", href: "https://tryhackme.com/p/GokulKrishnaR" },
     { label: "Linktree", href: "https://linktr.ee/gokulkrishnar" },
   ],
-  8.8
+  9.0
 );
+doc.moveDown(0.25);
 
 // Professional Summary
 sectionHeader("Professional Summary");
 doc
   .font("Helvetica")
-  .fontSize(8.9)
+  .fontSize(9.3)
   .fillColor(COLOR_TEXT)
   .text(
     "Entry-level SOC Analyst and security tool developer based in Aluva, Kochi, India. Hands-on experience in Wazuh SIEM log monitoring, vulnerability assessment, network reconnaissance, Python SAST remediation (Bandit), and building offline-first integrity and metadata forensics utilities. B.Sc. in Psychology strengthens analytical triage and human-layer social engineering defense.",
-    { lineGap: 1.2 }
+    { lineGap: 1.6 }
   );
 
 // Technical Skills
@@ -130,10 +154,10 @@ const skillRows = [
 for (const [label, list] of skillRows) {
   doc
     .font("Helvetica-Bold")
-    .fontSize(8.8)
+    .fontSize(9.2)
     .fillColor(COLOR_TEXT)
-    .text(label, { continued: true, lineGap: 1.1 });
-  doc.font("Helvetica").fontSize(8.8).fillColor(COLOR_TEXT).text(list, { lineGap: 1.1 });
+    .text(label, { continued: true, lineGap: 1.4 });
+  doc.font("Helvetica").fontSize(9.2).fillColor(COLOR_TEXT).text(list, { lineGap: 1.4 });
 }
 
 // Experience
@@ -160,14 +184,9 @@ const experiences = [
 ];
 
 for (const exp of experiences) {
-  doc.font("Helvetica-Bold").fontSize(9.3).fillColor(COLOR_TEXT).text(exp.title, { continued: true });
-  doc
-    .font("Helvetica")
-    .fontSize(8.8)
-    .fillColor(COLOR_MUTED)
-    .text(`  |  ${exp.org}  |  ${exp.dates}`);
+  addRoleHeader(exp.title, exp.org, exp.dates);
   for (const b of exp.bullets) addBullet(b);
-  doc.moveDown(0.18);
+  doc.moveDown(0.24);
 }
 
 // Projects
@@ -226,21 +245,21 @@ const projects = [
 ];
 
 for (const proj of projects) {
-  doc.font("Helvetica-Bold").fontSize(9.3).fillColor(COLOR_TEXT).text(proj.title, { continued: true });
-  doc.font("Helvetica").fontSize(8.6).fillColor(COLOR_MUTED).text(`  (${proj.tech})`);
+  doc.font("Helvetica-Bold").fontSize(9.6).fillColor(COLOR_TEXT).text(proj.title, { continued: true });
+  doc.font("Helvetica").fontSize(8.9).fillColor(COLOR_MUTED).text(`  (${proj.tech})`);
   if (proj.links.length > 0) {
-    addInlineLinks(proj.links, 8.5);
+    addInlineLinks(proj.links, 8.8);
   }
   for (const b of proj.bullets) addBullet(b);
-  doc.moveDown(0.16);
+  doc.moveDown(0.22);
 }
 
 // Certifications & Training
 sectionHeader("Certifications & Training");
 const certs = [
-  "Cyber Security Program: Offenso Hackers Academy (July 2025 - April 2026) - Nmap, Wireshark, Burp Suite, Hydra, John the Ripper, Metasploit labs.",
-  "Pre Security Learning Path: TryHackMe (Completed).",
-  "Webinars: \"Think Like A Hacker\" and \"Steganography vs Cryptography: The Battle of Secret Keepers\" (Offenso Hackers Academy).",
+  "Cyber Security Training: Offenso Hackers Academy (Jul 2025 - Apr 2026) - Nmap, Wireshark, Burp Suite, Hydra, John the Ripper, and Metasploit labs; \"Think Like A Hacker\" technical workshop.",
+  "Pre Security Learning Path: TryHackMe - Completed networking, web fundamentals, Linux, and Windows foundations.",
+  "Open Source Security Maintainer: Authored 3 offline-first security & forensics utilities on GitHub (Linux Hash Finder, PassForge, Exposure Log).",
 ];
 for (const cert of certs) {
   addBullet(cert);
@@ -248,16 +267,7 @@ for (const cert of certs) {
 
 // Education
 sectionHeader("Education");
-doc
-  .font("Helvetica-Bold")
-  .fontSize(9.3)
-  .fillColor(COLOR_TEXT)
-  .text("B.Sc. in Psychology", { continued: true });
-doc
-  .font("Helvetica")
-  .fontSize(8.8)
-  .fillColor(COLOR_MUTED)
-  .text("  |  M G University, Kottayam  |  August 2019 - May 2022");
+addRoleHeader("B.Sc. in Psychology", "M G University, Kottayam", "August 2019 - May 2022");
 addBullet(
   "Completed coursework building structured analytical thinking and behavioral observation applied to SOC triage and social engineering defense."
 );
